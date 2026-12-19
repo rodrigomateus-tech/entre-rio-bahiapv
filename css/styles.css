@@ -1733,3 +1733,39 @@ a {
         transform: none;
     }
 }
+
+.reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity var(--dur-base) var(--ease-editorial),
+              transform var(--dur-base) var(--ease-editorial);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.btn,
+.album-thumb {
+  transition: transform var(--dur-micro) var(--ease-tap),
+              box-shadow var(--dur-fast) var(--ease-tap);
+}
+
+.btn:active,
+.album-thumb:active {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .btn,
+  .album-thumb {
+    transition: none;
+  }
+}

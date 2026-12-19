@@ -19,7 +19,25 @@
         return { dias, horas, minutos, segundos };
     }
 
+    function readStorage(key, fallback) {
+        try {
+            const val = window.localStorage.getItem(key);
+            return val !== null ? val : fallback;
+        } catch {
+            return fallback;
+        }
+    }
+
+    function writeStorage(key, value) {
+        try {
+            window.localStorage.setItem(key, value);
+        } catch {
+            // Ignora silenciosamente quando localStorage não está disponível
+        }
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
+        initThemeToggle();
         initNavigationAndProgress();
         initScrollScrubQuote();
         initTypewriter();
@@ -27,10 +45,45 @@
         initCountdown();
         initPlaylistPreviews();
         initAlbumAndLightbox();
+        initHugSender();
+        initReasonsDeck();
+        initScratchCard();
         initEnvelopeNote();
         initScrollReveal();
         initTactilePointerEffects();
     });
+
+    /* --- 0. Alternador de tema Claro / Noite --- */
+    function initThemeToggle() {
+        const toggleBtn = document.getElementById('themeToggle');
+        const iconEl = toggleBtn ? toggleBtn.querySelector('.theme-toggle-icon') : null;
+
+        function applyTheme(theme) {
+            const isNight = theme === 'night';
+            if (isNight) {
+                document.documentElement.setAttribute('data-theme', 'night');
+            } else {
+                document.documentElement.removeAttribute('data-theme');
+            }
+            if (toggleBtn) {
+                toggleBtn.setAttribute('aria-pressed', String(isNight));
+                toggleBtn.setAttribute('aria-label', isNight ? 'Voltar para o modo claro' : 'Ativar modo noite');
+            }
+            if (iconEl) {
+                iconEl.textContent = isNight ? '☀️' : '🌙';
+            }
+        }
+
+        const saved = readStorage('erb_theme', 'day');
+        applyTheme(saved);
+
+        if (!toggleBtn) return;
+        toggleBtn.addEventListener('click', () => {
+            const nextTheme = document.documentElement.getAttribute('data-theme') === 'night' ? 'day' : 'night';
+            applyTheme(nextTheme);
+            writeStorage('erb_theme', nextTheme);
+        });
+    }
 
     /* --- 1. Navegação editorial, capítulo ativo, progresso e parallax da capa --- */
     function initNavigationAndProgress() {
@@ -430,6 +483,10 @@
         const bigNumberEl = document.getElementById('albumBigNumber');
         const progressFillEl = document.getElementById('albumProgressFill');
         const sideCaptionEl = document.getElementById('albumSideCaption');
+        const likeBtn = document.getElementById('photoLikeBtn');
+        const likeHeartEl = likeBtn ? likeBtn.querySelector('.photo-like-heart') : null;
+        const likeLabelEl = document.getElementById('photoLikeLabel');
+        const photoBurstEl = document.getElementById('photoBurst');
         const thumbs = Array.from(document.querySelectorAll('#albumThumbs .album-thumb'));
 
         if (!carousel || !track) return;
@@ -437,6 +494,44 @@
         const slides = Array.from(track.children);
         const totalSlides = slides.length;
         if (totalSlides === 0) return;
+
+        let likedPhotos = new Set();
+        try {
+            const parsed = JSON.parse(readStorage('erb_liked_photos', '[]'));
+            if (Array.isArray(parsed)) likedPhotos = new Set(parsed);
+        } catch {
+            likedPhotos = new Set();
+        }
+
+        function syncLikeButton() {
+            if (!likeBtn) return;
+            const liked = likedPhotos.has(currentIndex);
+            likeBtn.setAttribute('aria-pressed', String(liked));
+            likeBtn.setAttribute('aria-label', liked ? 'Remover foto dos favoritos' : 'Favoritar esta foto');
+            if (likeHeartEl) likeHeartEl.textContent = liked ? '💙' : '🤍';
+            if (likeLabelEl) likeLabelEl.textContent = liked ? 'Favoritada' : 'Favoritar';
+        }
+
+        function triggerPhotoBurst() {
+            if (!photoBurstEl || prefersReducedMotion) return;
+            photoBurstEl.classList.remove('is-popping');
+            requestAnimationFrame(() => {
+                photoBurstEl.classList.add('is-popping');
+            });
+        }
+
+        if (likeBtn) {
+            likeBtn.addEventListener('click', () => {
+                if (likedPhotos.has(currentIndex)) {
+                    likedPhotos.delete(currentIndex);
+                } else {
+                    likedPhotos.add(currentIndex);
+                    triggerPhotoBurst();
+                }
+                writeStorage('erb_liked_photos', JSON.stringify(Array.from(likedPhotos)));
+                syncLikeButton();
+            });
+        }
 
         const formatNum = (n) => String(n).padStart(2, '0');
         const formatPair = (idx) => `${formatNum(idx + 1)} / ${formatNum(totalSlides)}`;
@@ -546,6 +641,8 @@
             if (activeCaptionEl) {
                 syncSideCaption(activeCaptionEl.textContent, animateCaption && changed);
             }
+
+            syncLikeButton();
 
             if (isLightboxOpen()) {
                 syncLightboxContent(true);
@@ -759,6 +856,271 @@
         goToSlide(0, false);
     }
 
+    /* --- 7.5. Enviar abraço da Bahia até o Rio (com memória no navegador) --- */
+    function initHugSender() {
+        const sendBtn = document.getElementById('sendHugBtn');
+        const statusEl = document.getElementById('hugStatus');
+        const travelerEl = document.getElementById('hugTraveler');
+        const rjBadgeEl = document.getElementById('rjBadge');
+        if (!sendBtn || !statusEl) return;
+
+        const hugMessages = [
+            'Abraço recebido no Rio 💙',
+            'Chegou quentinho aqui no Rio 💙',
+            'Esse deu até arrepio bom 💙',
+            'Quero esse abraço pessoalmente logo 💙',
+            'Direto da Bahia pro meu coração 💙'
+        ];
+
+        let hugCount = Math.max(0, parseInt(readStorage('erb_hugs', '0'), 10) || 0);
+        let arriveTimer = null;
+        let statusTimer = null;
+
+        if (hugCount > 0) {
+            const plural = hugCount === 1 ? 'abraço já chegou' : 'abraços já chegaram';
+            statusEl.textContent = `${hugCount} ${plural} no Rio 💙`;
+        }
+
+        sendBtn.addEventListener('click', () => {
+            hugCount++;
+            writeStorage('erb_hugs', String(hugCount));
+
+            const msg = hugMessages[(hugCount - 1) % hugMessages.length];
+            const plural = hugCount === 1 ? '1 enviado' : `${hugCount} enviados`;
+
+            clearTimeout(statusTimer);
+            statusEl.classList.add('is-updating');
+            statusTimer = setTimeout(() => {
+                statusEl.textContent = `${msg} (${plural})`;
+                statusEl.classList.remove('is-updating');
+            }, prefersReducedMotion ? 0 : 120);
+
+            if (!prefersReducedMotion && travelerEl) {
+                travelerEl.classList.remove('is-flying');
+                requestAnimationFrame(() => {
+                    travelerEl.classList.add('is-flying');
+                });
+            }
+
+            if (!prefersReducedMotion && rjBadgeEl) {
+                clearTimeout(arriveTimer);
+                arriveTimer = setTimeout(() => {
+                    rjBadgeEl.classList.remove('is-hugged');
+                    requestAnimationFrame(() => {
+                        rjBadgeEl.classList.add('is-hugged');
+                    });
+                }, 700);
+            }
+        });
+    }
+
+    /* --- 7.6. Baralho interativo: Coisas que eu amo em você --- */
+    function initReasonsDeck() {
+        const cardBtn = document.getElementById('nextReasonBtn');
+        const countEl = document.getElementById('reasonCardCount');
+        const textEl = document.getElementById('reasonCardText');
+        if (!cardBtn || !countEl || !textEl) return;
+
+        const reasons = [
+            'Do seu sorriso que muda o meu dia inteiro num segundo.',
+            'Do jeito que você faz qualquer lugar parecer casa.',
+            'Das nossas risadas até quando não tem motivo nenhum.',
+            'Da paz que eu sinto só de ouvir a sua voz.',
+            'Do seu abraço que eu queria guardar num potinho.',
+            'Até dos seus ronquinhos quando você pega no sono 😂.',
+            'De saber que, mesmo longe, a gente escolhe um ao outro todo dia.'
+        ];
+
+        let index = 0;
+        let dealTimer = null;
+        const total = String(reasons.length).padStart(2, '0');
+
+        cardBtn.addEventListener('click', () => {
+            clearTimeout(dealTimer);
+            index = (index + 1) % reasons.length;
+
+            const applyNext = () => {
+                countEl.textContent = `${String(index + 1).padStart(2, '0')} / ${total}`;
+                textEl.textContent = reasons[index];
+            };
+
+            if (prefersReducedMotion) {
+                applyNext();
+                return;
+            }
+
+            cardBtn.classList.add('is-dealing');
+            dealTimer = setTimeout(() => {
+                applyNext();
+                requestAnimationFrame(() => {
+                    cardBtn.classList.remove('is-dealing');
+                });
+            }, 180);
+        });
+    }
+
+    /* --- 7.7. Raspadinha digital do vale-surpresa --- */
+    function initScratchCard() {
+        const canvas = document.getElementById('scratchCanvas');
+        const box = document.getElementById('scratchCard');
+        const actionBtn = document.getElementById('scratchActionBtn');
+        const hintEl = document.getElementById('scratchHint');
+        if (!canvas || !box || !actionBtn || !hintEl) return;
+
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        let isDrawing = false;
+        let isRevealed = false;
+        let lastPoint = null;
+        let strokeSamples = 0;
+
+        function paintCoating() {
+            const rect = box.getBoundingClientRect();
+            const width = Math.max(240, Math.round(rect.width));
+            const height = Math.max(200, Math.round(rect.height));
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+            canvas.width = width * dpr;
+            canvas.height = height * dpr;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            ctx.globalCompositeOperation = 'source-over';
+            const grad = ctx.createLinearGradient(0, 0, width, height);
+            grad.addColorStop(0, '#7ebde8');
+            grad.addColorStop(0.5, '#4c8ec0');
+            grad.addColorStop(1, '#2b6b99');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, width, height);
+
+            // Pontinhos sutis de brilho na película
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.16)';
+            for (let i = 0; i < 28; i++) {
+                const x = ((i * 53) % width);
+                const y = ((i * 37) % height);
+                ctx.beginPath();
+                ctx.arc(x, y, 2 + (i % 3), 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Texto central convidativo
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
+            ctx.font = '600 18px "Playfair Display", Georgia, serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('Raspe aqui ✨', width / 2, height / 2 - 10);
+
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.78)';
+            ctx.font = '500 12px "Inter", sans-serif';
+            ctx.fillText('TEM UM VALE PRA VOCÊ', width / 2, height / 2 + 16);
+
+            canvas.classList.remove('is-revealed');
+            isRevealed = false;
+            strokeSamples = 0;
+            hintEl.textContent = 'Passe o dedo ou o mouse por cima';
+            actionBtn.textContent = 'Revelar agora';
+        }
+
+        function revealPrize(celebrate = true) {
+            if (isRevealed) return;
+            isRevealed = true;
+            isDrawing = false;
+            canvas.classList.add('is-revealed');
+            hintEl.textContent = 'Vale desbloqueado 💙';
+            actionBtn.textContent = 'Raspar de novo';
+            if (celebrate) {
+                spawnHeartRain();
+            }
+        }
+
+        function checkCoverage() {
+            try {
+                const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+                let cleared = 0;
+                const totalPixels = data.length / 4;
+                const step = 16;
+                for (let i = 3; i < data.length; i += 4 * step) {
+                    if (data[i] < 128) cleared++;
+                }
+                const ratio = cleared / (totalPixels / step);
+                if (ratio >= 0.4) {
+                    revealPrize(true);
+                }
+            } catch {
+                // Fallback seguro caso o navegador bloqueie leitura do canvas
+            }
+        }
+
+        function getPoint(clientX, clientY) {
+            const rect = canvas.getBoundingClientRect();
+            return { x: clientX - rect.left, y: clientY - rect.top };
+        }
+
+        function scratchAt(point) {
+            if (isRevealed) return;
+            ctx.globalCompositeOperation = 'destination-out';
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.lineWidth = 34;
+
+            ctx.beginPath();
+            if (lastPoint) {
+                ctx.moveTo(lastPoint.x, lastPoint.y);
+                ctx.lineTo(point.x, point.y);
+                ctx.stroke();
+            } else {
+                ctx.arc(point.x, point.y, 17, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            lastPoint = point;
+            strokeSamples++;
+            if (strokeSamples % 10 === 0) {
+                checkCoverage();
+            }
+        }
+
+        canvas.addEventListener('pointerdown', (e) => {
+            if (isRevealed) return;
+            isDrawing = true;
+            lastPoint = null;
+            canvas.setPointerCapture(e.pointerId);
+            scratchAt(getPoint(e.clientX, e.clientY));
+        });
+
+        canvas.addEventListener('pointermove', (e) => {
+            if (!isDrawing || isRevealed) return;
+            scratchAt(getPoint(e.clientX, e.clientY));
+        });
+
+        const endScratch = () => {
+            if (!isDrawing) return;
+            isDrawing = false;
+            lastPoint = null;
+            checkCoverage();
+        };
+
+        canvas.addEventListener('pointerup', endScratch);
+        canvas.addEventListener('pointercancel', endScratch);
+
+        actionBtn.addEventListener('click', () => {
+            if (isRevealed) {
+                paintCoating();
+            } else {
+                revealPrize(true);
+            }
+        });
+
+        let resizeTimer = null;
+        window.addEventListener('resize', () => {
+            if (isRevealed) return;
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(paintCoating, 180);
+        });
+
+        paintCoating();
+    }
+
     /* --- 8. Bilhete Interativo (envelope 3D em dois tempos) --- */
     function initEnvelopeNote() {
         const envelopeCollapse = document.getElementById('envelopeCollapse');
@@ -815,7 +1177,7 @@
         const sections = Array.from(document.querySelectorAll('.reveal'));
         const innerBlocks = Array.from(
             document.querySelectorAll(
-                '#razao .reason-card, #contador .time-panel, #playlists .playlist-card, #galeria .album-stage-wrap, #galeria .album-aside, #albumThumbs, #mapa .connection-card, #mensagem .envelope-stage, #carta .letter-paper, #carta .letter-body > p, #carta .letter-footer'
+                '#razao .reason-card, #contador .time-panel, #playlists .playlist-card, #galeria .album-stage-wrap, #galeria .album-aside, #albumThumbs, #mapa .connection-card, #brincadeiras .play-card, #mensagem .envelope-stage, #carta .letter-paper, #carta .letter-body > p, #carta .letter-footer'
             )
         );
 
@@ -828,6 +1190,7 @@
         applyStagger('#contador .time-panel', 120);
         applyStagger('#playlists .playlist-card', 140);
         applyStagger('#albumThumbs .album-thumb', 55);
+        applyStagger('#brincadeiras .play-card', 140);
 
         if (prefersReducedMotion || !('IntersectionObserver' in window)) {
             sections.forEach((el) => el.classList.add('is-visible'));

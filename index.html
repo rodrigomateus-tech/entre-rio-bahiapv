@@ -57,8 +57,12 @@
                 <li><a href="#contador">Tempo</a></li>
                 <li><a href="#playlists">Músicas</a></li>
                 <li><a href="#galeria">Memórias</a></li>
+                <li><a href="#brincadeiras">Surpresas</a></li>
                 <li><a href="#carta">Carta</a></li>
             </ul>
+            <button type="button" id="themeToggle" class="theme-toggle" aria-label="Alternar modo noite" aria-pressed="false" title="Alternar tema claro e noite">
+                <span class="theme-toggle-icon" aria-hidden="true">🌙</span>
+            </button>
         </div>
     </nav>
 
@@ -388,11 +392,15 @@
                                         <figcaption class="carousel-caption">&ldquo;Você é a melhor parte de mim.&rdquo;</figcaption>
                                     </figure>
                                 </div>
+                                <div id="photoBurst" class="photo-burst" aria-hidden="true">💙</div>
                             </div>
 
                             <div class="polaroid-foot">
                                 <span class="polaroid-hand">Mateus &amp; Taynara</span>
-                                <span class="polaroid-tip">Arraste ou toque para ampliar</span>
+                                <button type="button" id="photoLikeBtn" class="photo-like-btn" aria-pressed="false" aria-label="Favoritar esta foto">
+                                    <span class="photo-like-heart" aria-hidden="true">🤍</span>
+                                    <span id="photoLikeLabel">Favoritar</span>
+                                </button>
                             </div>
                         </div>
                     </div>
@@ -466,7 +474,7 @@
                 <div class="connection-card connection-card--night">
                     <div class="connection-diagram">
                         <div class="connection-point">
-                            <div class="connection-badge connection-badge--rj" aria-label="Rio de Janeiro">RJ</div>
+                            <div id="rjBadge" class="connection-badge connection-badge--rj" aria-label="Rio de Janeiro">RJ</div>
                             <span class="connection-name">Mateus</span>
                             <span class="connection-city">22&deg;54&prime;S &middot; Rio</span>
                         </div>
@@ -491,6 +499,7 @@
                             <div class="connection-apex">
                                 <span class="pulse-heart">💙</span>
                             </div>
+                            <span id="hugTraveler" class="hug-traveler">💙</span>
                         </div>
 
                         <div class="connection-point">
@@ -501,14 +510,67 @@
                     </div>
 
                     <p class="connection-quote">&ldquo;Entre o Rio e a Bahia, o amor encontra o caminho.&rdquo;</p>
+
+                    <div class="hug-action">
+                        <button type="button" id="sendHugBtn" class="btn btn--hug" data-magnetic>
+                            Mandar um abraço pro Rio 💙
+                        </button>
+                        <p id="hugStatus" class="hug-status" aria-live="polite">Toque para enviar um abraço saindo da Bahia até aqui</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bloco 6.5: Para Brincar (Baralho de Motivos + Raspadinha do Vale) -->
+        <section id="brincadeiras" class="section section--warm reveal" data-chapter="06 · Surpresas" aria-labelledby="brincadeiras-titulo">
+            <div class="container container--medium">
+                <div class="section-header">
+                    <p class="section-eyebrow">06 &middot; Para Brincar</p>
+                    <h2 id="brincadeiras-titulo" class="section-title">Pequenas surpresas pra você</h2>
+                </div>
+
+                <div class="play-grid">
+                    <!-- Cartas interativas: Coisas que eu amo em você -->
+                    <article class="play-card">
+                        <p class="play-card-tag">Baralho de carinho</p>
+                        <h3 class="play-card-title">Coisas que eu amo em você</h3>
+
+                        <div id="reasonsDeck" class="reasons-deck">
+                            <button type="button" id="nextReasonBtn" class="reason-deck-card" aria-label="Puxar próximo motivo">
+                                <span id="reasonCardCount" class="reason-deck-count">01 / 07</span>
+                                <span id="reasonCardText" class="reason-deck-text">Do seu sorriso que muda o meu dia inteiro num segundo.</span>
+                                <span class="reason-deck-cta">Toque na carta para puxar outra &rarr;</span>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Raspadinha digital do vale -->
+                    <article class="play-card">
+                        <p class="play-card-tag">Raspadinha do vale</p>
+                        <h3 class="play-card-title">Raspe para descobrir</h3>
+
+                        <div id="scratchCard" class="scratch-box">
+                            <div class="scratch-prize" aria-live="polite">
+                                <span class="scratch-prize-tag">Vale oficial 💙</span>
+                                <p class="scratch-prize-text">Um abraço bem demorado e o nosso próximo encontro inteirinho por minha conta.</p>
+                                <span class="scratch-prize-note">Validade: pra sempre</span>
+                            </div>
+                            <canvas id="scratchCanvas" class="scratch-canvas" aria-label="Área da raspadinha para revelar o vale surpresa"></canvas>
+                        </div>
+
+                        <div class="scratch-footer">
+                            <span id="scratchHint" class="scratch-hint">Passe o dedo ou o mouse por cima</span>
+                            <button type="button" id="scratchActionBtn" class="btn-text">Revelar agora</button>
+                        </div>
+                    </article>
                 </div>
             </div>
         </section>
 
         <!-- Bloco 7: Bilhete Interativo (Envelope tátil 3D) -->
-        <section id="mensagem" class="section section--mist section--centered reveal" data-chapter="06 · Um Bilhete" aria-labelledby="bilhete-titulo">
+        <section id="mensagem" class="section section--mist section--centered reveal" data-chapter="07 · Um Bilhete" aria-labelledby="bilhete-titulo">
             <div class="container container--narrow">
-                <p class="section-eyebrow">06 &middot; Um Bilhete</p>
+                <p class="section-eyebrow">07 &middot; Um Bilhete</p>
                 <h2 id="bilhete-titulo" class="section-title">Guardei uma mensagem pra você</h2>
 
                 <div class="envelope-stage">
@@ -547,10 +609,10 @@
         </section>
 
         <!-- Bloco 8: Carta Final (Papelaria editorial + leitura progressiva) -->
-        <section id="carta" class="section section--warm reveal" data-chapter="07 · A Carta" aria-labelledby="carta-titulo">
+        <section id="carta" class="section section--warm reveal" data-chapter="08 · A Carta" aria-labelledby="carta-titulo">
             <div class="container container--narrow">
                 <div class="section-header">
-                    <p class="section-eyebrow">07 &middot; Para Guardar</p>
+                    <p class="section-eyebrow">08 &middot; Para Guardar</p>
                 </div>
 
                 <article class="letter-paper">

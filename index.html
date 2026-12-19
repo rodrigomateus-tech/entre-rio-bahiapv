@@ -99,33 +99,69 @@
             </div>
         </section>
 
-        <!-- Bloco 3: Contador Regressivo / Reencontro -->
-        <section id="contador" class="section section--mist section--centered reveal" aria-labelledby="countdown-heading">
-            <div class="container container--narrow">
-                <p class="section-eyebrow">02 &middot; O Tempo</p>
-                <h2 id="countdown-heading" class="section-title">Contando os segundos para te abraçar de novo</h2>
-
-                <div id="mensagem-zero" class="countdown-zero hidden" aria-live="polite">
-                    <p class="countdown-zero-subtitle">Chegou a hora do nosso abraço 💙. Cada segundo desde esse reencontro continua valendo a pena:</p>
+        <!-- Bloco 3: Contadores (Namoro desde 15/09/2025 e Reencontro) -->
+        <section id="contador" class="section section--mist section--centered reveal" aria-labelledby="tempo-titulo">
+            <div class="container container--medium">
+                <div class="section-header">
+                    <p class="section-eyebrow">02 &middot; O Tempo</p>
+                    <h2 id="tempo-titulo" class="section-title">Cada segundo da nossa história</h2>
                 </div>
 
-                <div id="countdown-container" class="countdown-grid" role="timer" aria-live="off">
-                    <div class="countdown-box">
-                        <span id="dias" class="countdown-number">00</span>
-                        <span class="countdown-label">Dias</span>
-                    </div>
-                    <div class="countdown-box">
-                        <span id="horas" class="countdown-number">00</span>
-                        <span class="countdown-label">Horas</span>
-                    </div>
-                    <div class="countdown-box">
-                        <span id="minutos" class="countdown-number">00</span>
-                        <span class="countdown-label">Minutos</span>
-                    </div>
-                    <div class="countdown-box">
-                        <span id="segundos" class="countdown-number">00</span>
-                        <span class="countdown-label">Segundos</span>
-                    </div>
+                <div class="time-panels">
+                    <article id="namoro-panel" class="time-panel" aria-labelledby="namoro-heading">
+                        <p class="time-panel-tag">Desde 15/09/2025</p>
+                        <h3 id="namoro-heading" class="time-panel-title">Nosso namoro 💙</h3>
+                        <p class="time-panel-desc">Contagem contínua desde o dia em que a nossa história começou:</p>
+
+                        <div id="namoro-counter" class="countdown-grid countdown-grid--pair" role="timer" aria-live="off">
+                            <div class="countdown-box">
+                                <span id="namoro-dias" class="countdown-number">00</span>
+                                <span class="countdown-label">Dias</span>
+                            </div>
+                            <div class="countdown-box">
+                                <span id="namoro-horas" class="countdown-number">00</span>
+                                <span class="countdown-label">Horas</span>
+                            </div>
+                            <div class="countdown-box">
+                                <span id="namoro-minutos" class="countdown-number">00</span>
+                                <span class="countdown-label">Minutos</span>
+                            </div>
+                            <div class="countdown-box">
+                                <span id="namoro-segundos" class="countdown-number">00</span>
+                                <span class="countdown-label">Segundos</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article id="reencontro-panel" class="time-panel" aria-labelledby="countdown-heading">
+                        <p id="reencontro-tag" class="time-panel-tag">Reencontro</p>
+                        <h3 id="countdown-heading" class="time-panel-title">Contando para te abraçar de novo</h3>
+
+                        <p id="reencontro-desc" class="time-panel-desc">Contagem regressiva para o nosso próximo abraço:</p>
+
+                        <div id="mensagem-zero" class="countdown-zero hidden" aria-live="polite">
+                            <p class="time-panel-desc">Chegou a hora do nosso abraço 💙. Tempo decorrido desde esse reencontro:</p>
+                        </div>
+
+                        <div id="countdown-container" class="countdown-grid countdown-grid--pair" role="timer" aria-live="off">
+                            <div class="countdown-box">
+                                <span id="dias" class="countdown-number">00</span>
+                                <span class="countdown-label">Dias</span>
+                            </div>
+                            <div class="countdown-box">
+                                <span id="horas" class="countdown-number">00</span>
+                                <span class="countdown-label">Horas</span>
+                            </div>
+                            <div class="countdown-box">
+                                <span id="minutos" class="countdown-number">00</span>
+                                <span class="countdown-label">Minutos</span>
+                            </div>
+                            <div class="countdown-box">
+                                <span id="segundos" class="countdown-number">00</span>
+                                <span class="countdown-label">Segundos</span>
+                            </div>
+                        </div>
+                    </article>
                 </div>
             </div>
         </section>

@@ -1,9 +1,20 @@
 (() => {
     'use strict';
 
-    // Data alvo no fuso de Brasília (-03:00). Altere aqui para uma nova contagem regressiva.
+    // Marco do início do namoro (15/09/2025) e data alvo do reencontro, no fuso de Brasília (-03:00).
+    const NAMORO_START = new Date('2025-09-15T00:00:00-03:00');
     const TARGET_DATE = '2025-11-15T16:00:00-03:00';
     const SUBTITLE_TEXT = 'Não é nada ainda do que sinto por você!';
+
+    function diffDesdeNamoro(agora = new Date()) {
+        const diffMs = Math.max(0, agora.getTime() - NAMORO_START.getTime());
+        const totalSegundos = Math.floor(diffMs / 1000);
+        const dias = Math.floor(totalSegundos / 86400);
+        const horas = Math.floor((totalSegundos % 86400) / 3600);
+        const minutos = Math.floor((totalSegundos % 3600) / 60);
+        const segundos = totalSegundos % 60;
+        return { dias, horas, minutos, segundos };
+    }
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -223,15 +234,23 @@
         });
     }
 
-    /* --- 4. Contador Regressivo (ou tempo desde o reencontro) --- */
+    /* --- 4. Contadores: início do namoro (15/09/2025) e reencontro (TARGET_DATE) --- */
     function initCountdown() {
-        const targetTimestamp = new Date(TARGET_DATE).getTime();
-        if (Number.isNaN(targetTimestamp)) return;
-
+        const targetDate = new Date(TARGET_DATE);
+        const targetTimestamp = targetDate.getTime();
         const headingEl = document.getElementById('countdown-heading');
+        const reencontroTagEl = document.getElementById('reencontro-tag');
+        const reencontroDescEl = document.getElementById('reencontro-desc');
         const zeroEl = document.getElementById('mensagem-zero');
 
         const formatTwoDigits = (num) => String(num).padStart(2, '0');
+        const formatShortDate = (date) => {
+            if (Number.isNaN(date.getTime())) return '';
+            const dd = String(date.getDate()).padStart(2, '0');
+            const mm = String(date.getMonth() + 1).padStart(2, '0');
+            const yyyy = date.getFullYear();
+            return `${dd}/${mm}/${yyyy}`;
+        };
 
         function updateNumber(elementId, value) {
             const el = document.getElementById(elementId);
@@ -245,7 +264,7 @@
             }
         }
 
-        function renderTime(ms) {
+        function renderReencontro(ms) {
             const totalSeconds = Math.floor(ms / 1000);
             const days = Math.floor(totalSeconds / 86400);
             const hours = Math.floor((totalSeconds % 86400) / 3600);
@@ -258,24 +277,53 @@
             updateNumber('segundos', formatTwoDigits(seconds));
         }
 
+        function renderNamoro(agora) {
+            const tempo = diffDesdeNamoro(agora);
+            updateNumber('namoro-dias', formatTwoDigits(tempo.dias));
+            updateNumber('namoro-horas', formatTwoDigits(tempo.horas));
+            updateNumber('namoro-minutos', formatTwoDigits(tempo.minutos));
+            updateNumber('namoro-segundos', formatTwoDigits(tempo.segundos));
+        }
+
+        const formattedTarget = formatShortDate(targetDate);
+
         function tick() {
-            const distance = targetTimestamp - Date.now();
+            const agora = new Date();
+            renderNamoro(agora);
+
+            if (Number.isNaN(targetTimestamp)) return;
+            const distance = targetTimestamp - agora.getTime();
 
             if (distance <= 0) {
+                if (reencontroTagEl) {
+                    reencontroTagEl.textContent = formattedTarget ? `Reencontro (${formattedTarget})` : 'Reencontro';
+                }
                 if (headingEl) {
                     headingEl.textContent = 'Nosso abraço chegou';
+                }
+                if (reencontroDescEl) {
+                    reencontroDescEl.classList.add('hidden');
                 }
                 if (zeroEl) {
                     zeroEl.classList.remove('hidden');
                 }
-                renderTime(Math.abs(distance));
+                renderReencontro(Math.abs(distance));
                 return;
             }
 
+            if (reencontroTagEl) {
+                reencontroTagEl.textContent = formattedTarget ? `Reencontro em ${formattedTarget}` : 'Próximo reencontro';
+            }
+            if (headingEl) {
+                headingEl.textContent = 'Contando para te abraçar de novo';
+            }
+            if (reencontroDescEl) {
+                reencontroDescEl.classList.remove('hidden');
+            }
             if (zeroEl) {
                 zeroEl.classList.add('hidden');
             }
-            renderTime(distance);
+            renderReencontro(distance);
         }
 
         tick();
@@ -540,9 +588,9 @@
         });
     }
 
-    /* --- 8. Revelação suave ao rolar a página --- */
+    /* --- 8. Revelação suave ao rolar a página (sem travar seções) --- */
     function initScrollReveal() {
-        const elements = document.querySelectorAll('.reveal');
+        const elements = Array.from(document.querySelectorAll('.reveal'));
         if (elements.length === 0) return;
 
         if (prefersReducedMotion || !('IntersectionObserver' in window)) {
@@ -550,18 +598,57 @@
             return;
         }
 
+        document.documentElement.classList.add('has-reveal');
+
+        const revealIfInView = (el) => {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight * 0.96) {
+                el.classList.add('is-visible');
+                return true;
+            }
+            return false;
+        };
+
+        const pending = new Set();
+
         const observer = new IntersectionObserver(
             (entries, obs) => {
                 entries.forEach((entry) => {
                     if (entry.isIntersecting) {
                         entry.target.classList.add('is-visible');
+                        pending.delete(entry.target);
                         obs.unobserve(entry.target);
                     }
                 });
             },
-            { root: null, rootMargin: '0px 0px -40px 0px', threshold: 0.1 }
+            { root: null, rootMargin: '0px 0px -16px 0px', threshold: 0.01 }
         );
 
-        elements.forEach((el) => observer.observe(el));
+        elements.forEach((el) => {
+            if (!revealIfInView(el)) {
+                pending.add(el);
+                observer.observe(el);
+            }
+        });
+
+        // Garantia extra ao rolar para nenhuma seção alta ficar presa oculta
+        let scrollCheckPending = false;
+        window.addEventListener(
+            'scroll',
+            () => {
+                if (pending.size === 0 || scrollCheckPending) return;
+                scrollCheckPending = true;
+                requestAnimationFrame(() => {
+                    pending.forEach((el) => {
+                        if (revealIfInView(el)) {
+                            pending.delete(el);
+                            observer.unobserve(el);
+                        }
+                    });
+                    scrollCheckPending = false;
+                });
+            },
+            { passive: true }
+        );
     }
 })();

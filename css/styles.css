@@ -610,16 +610,49 @@ a {
 }
 
 /* =========================================================
-   Bloco 3: Contador (Grid simétrico 4 colunas -> 2x2 mobile)
+   Bloco 3: Contadores (Namoro desde 15/09/2025 + Reencontro)
    ========================================================= */
-.countdown-zero {
-    max-width: 34rem;
-    margin: -1.25rem auto 2.25rem;
+.time-panels {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+    align-items: stretch;
 }
 
-.countdown-zero-subtitle {
-    font-size: 1.02rem;
+.time-panel {
+    background-color: var(--surface-paper);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    padding: 2rem 1.75rem;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+}
+
+.time-panel-tag {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--blue-primary);
+    margin: 0 0 0.45rem;
+}
+
+.time-panel-title {
+    font-size: clamp(1.35rem, 2.4vw, 1.65rem);
+    color: var(--ink);
+    margin: 0 0 0.65rem;
+}
+
+.time-panel-desc {
+    font-size: 0.94rem;
     color: var(--ink-soft);
+    margin: 0 auto 1.65rem;
+    max-width: 22rem;
+}
+
+.countdown-zero {
     margin: 0;
 }
 
@@ -627,17 +660,26 @@ a {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 1rem;
+    width: 100%;
     max-width: 40rem;
     margin: 0 auto;
 }
 
+.countdown-grid--pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+    margin-top: auto;
+}
+
 .countdown-box {
     background-color: var(--surface);
-    padding: 1.65rem 1rem;
+    padding: 1.35rem 0.9rem;
     border-radius: var(--radius-md);
     border: 1px solid var(--border-hairline);
     box-shadow: var(--shadow-sm);
-    transition: transform 0.3s var(--ease-smooth), box-shadow 0.3s var(--ease-smooth), border-color 0.3s ease;
+    transition: transform var(--dur-base) var(--ease-editorial),
+                box-shadow var(--dur-base) var(--ease-editorial),
+                border-color var(--dur-fast) var(--ease-editorial);
 }
 
 .countdown-box:hover {
@@ -649,7 +691,7 @@ a {
 .countdown-number {
     display: block;
     font-family: var(--font-serif);
-    font-size: clamp(2.15rem, 4.5vw, 3rem);
+    font-size: clamp(1.95rem, 3.8vw, 2.65rem);
     font-weight: 600;
     color: var(--blue-deep);
     font-variant-numeric: tabular-nums;
@@ -1441,9 +1483,9 @@ a {
 }
 
 /* =========================================================
-   Revelação suave e variada por seção (motion-catalog + animations.md)
+   Revelação suave e variada por seção (ativa apenas com JS)
    ========================================================= */
-.reveal {
+html.has-reveal .reveal {
     opacity: 0;
     transition: opacity var(--dur-slow) var(--ease-editorial),
                 transform var(--dur-slow) var(--ease-editorial),
@@ -1451,13 +1493,13 @@ a {
 }
 
 /* A Razão: abertura imediata e calma com leve escala, sem atraso */
-#razao.reveal {
+html.has-reveal #razao.reveal {
     transform: scale(0.985);
     transition-duration: var(--dur-base);
 }
 
 /* Contador: caixas entram em cadência suave */
-#contador.reveal .countdown-box {
+html.has-reveal #contador.reveal .countdown-box {
     opacity: 0;
     transform: translateY(10px);
     transition: opacity var(--dur-base) var(--ease-editorial),
@@ -1466,62 +1508,62 @@ a {
                 border-color var(--dur-fast) var(--ease-editorial);
 }
 
-#contador.reveal.is-visible .countdown-box {
+html.has-reveal #contador.reveal.is-visible .countdown-box {
     opacity: 1;
     transform: translateY(0);
 }
 
-#contador.reveal.is-visible .countdown-box:nth-child(2) { transition-delay: 50ms; }
-#contador.reveal.is-visible .countdown-box:nth-child(3) { transition-delay: 100ms; }
-#contador.reveal.is-visible .countdown-box:nth-child(4) { transition-delay: 150ms; }
+html.has-reveal #contador.reveal.is-visible .countdown-box:nth-child(2) { transition-delay: 45ms; }
+html.has-reveal #contador.reveal.is-visible .countdown-box:nth-child(3) { transition-delay: 90ms; }
+html.has-reveal #contador.reveal.is-visible .countdown-box:nth-child(4) { transition-delay: 135ms; }
 
 /* Playlists: aproximação sutil dos dois cards */
-#playlists.reveal .playlist-card:first-child {
+html.has-reveal #playlists.reveal .playlist-card:first-child {
     opacity: 0;
     transform: translateX(-10px);
 }
 
-#playlists.reveal .playlist-card:last-child {
+html.has-reveal #playlists.reveal .playlist-card:last-child {
     opacity: 0;
     transform: translateX(10px);
 }
 
-#playlists.reveal.is-visible .playlist-card {
+html.has-reveal #playlists.reveal.is-visible .playlist-card {
     opacity: 1;
     transform: translateX(0);
 }
 
 /* Galeria: revelação fotográfica com clip-path suave */
-#galeria.reveal .album-stage {
+html.has-reveal #galeria.reveal .album-stage {
     clip-path: inset(5% 0 0 0 round var(--radius-lg));
     transform: scale(0.99);
     transition: clip-path var(--dur-slow) var(--ease-editorial),
                 transform var(--dur-slow) var(--ease-editorial);
 }
 
-#galeria.reveal.is-visible .album-stage {
+html.has-reveal #galeria.reveal.is-visible .album-stage {
     clip-path: inset(0 0 0 0 round var(--radius-lg));
     transform: scale(1);
 }
 
 /* Conexão RJ-BA: expansão suave a partir do centro */
-#mapa.reveal .connection-card {
+html.has-reveal #mapa.reveal .connection-card {
     transform: scale(0.975);
     transition: transform var(--dur-slow) var(--ease-editorial);
 }
 
-#mapa.reveal.is-visible .connection-card {
+html.has-reveal #mapa.reveal.is-visible .connection-card {
     transform: scale(1);
 }
 
 /* Bilhete e Carta: chegada gentil e silenciosa */
-#mensagem.reveal,
-#carta.reveal,
-.site-footer.reveal {
+html.has-reveal #mensagem.reveal,
+html.has-reveal #carta.reveal,
+html.has-reveal .site-footer.reveal {
     transform: translateY(12px);
 }
 
-.reveal.is-visible {
+html.has-reveal .reveal.is-visible {
     opacity: 1;
     transform: none;
 }
@@ -1755,10 +1797,15 @@ a {
    Responsividade (alinhamento preciso em todas as telas)
    ========================================================= */
 @media (max-width: 768px) {
+    .time-panels,
     .playlists-grid {
         grid-template-columns: 1fr;
         max-width: 26rem;
         margin: 0 auto;
+    }
+
+    .time-panel {
+        padding: 1.65rem 1.35rem;
     }
 
     .playlist-title {
@@ -1850,11 +1897,11 @@ a {
     }
 
     .hero-stagger,
-    .reveal,
-    #contador.reveal .countdown-box,
-    #playlists.reveal .playlist-card,
-    #galeria.reveal .album-stage,
-    #mapa.reveal .connection-card {
+    html.has-reveal .reveal,
+    html.has-reveal #contador.reveal .countdown-box,
+    html.has-reveal #playlists.reveal .playlist-card,
+    html.has-reveal #galeria.reveal .album-stage,
+    html.has-reveal #mapa.reveal .connection-card {
         opacity: 1;
         transform: none;
         clip-path: none;

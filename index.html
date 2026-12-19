@@ -4,569 +4,400 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Entre o Rio e a Bahia 💙</title>
-    
-    <!-- 4. Meta Tags de Compartilhamento (para WhatsApp) -->
+    <meta name="description" content="Um cantinho criado com amor entre o Rio e a Bahia.">
+
+    <!-- Meta Tags de Compartilhamento (WhatsApp / Open Graph / Twitter) -->
     <meta property="og:title" content="Entre o Rio e a Bahia 💙">
     <meta property="og:description" content="Um cantinho criado com amor pra você.">
-    <meta property="og:image" content="https://i.imgur.com/a4EiVrl.jpeg">
-    <!-- EDITE AQUI: A imagem de preview. Pode usar a mesma da capa -->
+    <meta property="og:image" content="https://rodrigomateus-tech.github.io/entre-rio-bahiapv/assets/img/capa.jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="800">
+    <meta property="og:url" content="https://rodrigomateus-tech.github.io/entre-rio-bahiapv/">
     <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Entre o Rio e a Bahia 💙">
+    <meta name="twitter:description" content="Um cantinho criado com amor pra você.">
+    <meta name="twitter:image" content="https://rodrigomateus-tech.github.io/entre-rio-bahiapv/assets/img/capa.jpeg">
 
-    <!-- 3. Adicionar favicon (ícone na aba) -->
+    <!-- Favicon -->
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💙</text></svg>">
-    
-    <!-- TailwindCSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Google Fonts -->
+
+    <!-- Pré-carregamento da imagem da capa -->
+    <link rel="preload" as="image" href="assets/img/capa.jpeg" fetchpriority="high">
+
+    <!-- Google Fonts (somente pesos utilizados) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Playfair+Display:ital,wght@0,700;0,900;1,400&display=swap" rel="stylesheet">
-    
-    <style>
-        /* Define as fontes e o scroll suave */
-        html {
-            scroll-behavior: smooth;
-        }
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
 
-        /* 2. Transição de fundo dinâmica */
-        @keyframes bg-move {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-        body {
-            font-family: 'Inter', sans-serif;
-            /* Aplicando o gradiente animado */
-            background: linear-gradient(270deg, #edf6ff, #cfe8ff, #a2d2ff);
-            background-size: 600% 600%;
-            animation: bg-move 15s ease infinite;
-        }
+    <!-- Estilos locais -->
+    <link rel="stylesheet" href="css/styles.css">
 
-        h1, h2, h3, h4, h5, h6 {
-            font-family: 'Playfair Display', serif;
-        }
-
-        /* Animação de pulsação para os corações */
-        @keyframes pulse-heart {
-          0%, 100% { transform: scale(1); opacity: 1; }
-          50% { transform: scale(1.3); opacity: 0.7; }
-        }
-        .pulse-heart {
-          animation: pulse-heart 1.5s ease-in-out infinite;
-        }
-
-        /* Sombra suave para o texto da capa */
-        .text-shadow-custom {
-            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-        }
-
-        /* Efeito de digitação (cursor) */
-        @keyframes blink {
-            50% { opacity: 0; }
-        }
-        .blinking-cursor::after {
-            content: '|';
-            font-weight: 300;
-            animation: blink 1s step-end infinite;
-            margin-left: 2px;
-        }
-
-        /* Animação suave no contador */
-        @keyframes jump {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-5px); }
-        }
-        .jump {
-            animation: jump 0.3s ease-out;
-        }
-
-        /* Efeito suave ao "Mostrar mensagem" */
-        #messageContent {
-            opacity: 0;
-            visibility: hidden; /* Começa oculto */
-            transition: opacity 0.8s ease-in-out, visibility 0s linear 0.8s; /* Esconde após o fade out */
-        }
-        #messageContent.is-visible {
-            opacity: 1;
-            visibility: visible;
-            transition: opacity 0.8s ease-in-out;
-        }
-
-        /* Transição suave entre as fotos da galeria */
-        #slider img {
-            transition: opacity 1s ease-in-out;
-        }
-
-        /* Fade-in ao rolar a tela */
-        .fade-in-section {
-            opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-        }
-        .fade-in-section.is-visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* 5. CSS do Easter Egg */
-        .easter-egg {
-            transition: opacity 0.5s ease-in-out;
-        }
-
-        /* Melhorar o visual mobile */
-        @media (max-width: 640px) {
-            section { 
-                padding-top: 3rem; 
-                padding-bottom: 3rem; 
-                padding-left: 1rem; 
-                padding-right: 1rem; 
-            }
-            h1 { font-size: 2.5rem; }
-            /* Seleciona botões e links para mais área de toque */
-            .bg-white.text-pink-500, /* Botão Capa */
-            .bg-green-500, /* Botões Spotify */
-            .bg-pink-500, /* Botão Mensagem */
-            .bg-gray-400, /* Botão Esconder */
-            #prevBtn, #nextBtn /* Botões Galeria */
-            { 
-                padding: 0.8rem 1.5rem; 
-                font-size: 1rem; 
-            }
-            /* Citação flutuante menor no mobile */
-            .floating-quote {
-                padding: 0.5rem 1rem;
-                font-size: 0.75rem; /* 12px */
-                bottom: 2;
-                right: 2;
-            }
-        }
-    </style>
-    
-    <!-- Configuração customizada do Tailwind (para fontes e cores) -->
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        'playfair': ['"Playfair Display"', 'serif'],
-                        'inter': ['"Inter"', 'sans-serif'],
-                    },
-                    colors: {
-                        'azul-claro': '#cfe8ff',
-                        'azul-medio': '#bde0fe',
-                        'azul-escuro': '#a2d2ff',
-                        'azul-fundo': '#edf6ff',
-                    }
-                }
-            }
-        }
-    </script>
+    <!-- Interações -->
+    <script src="js/script.js" defer></script>
 </head>
-<body class="text-gray-800">
+<body>
+    <div class="reading-progress" aria-hidden="true">
+        <div id="readingProgressBar" class="reading-progress-bar"></div>
+    </div>
+
+    <a href="#conteudo-principal" class="skip-link">Pular para o conteúdo</a>
 
     <!-- Bloco 1: Capa -->
-    <section 
-        id="capa" 
-        class="h-screen w-full flex flex-col items-center justify-center text-center text-white p-4"
-        style="background-image: url('https://i.imgur.com/a4EiVrl.jpeg'); background-size: cover; background-position: center;"
-    >
-        <!-- EDITE AQUI: Troque a URL da imagem de fundo acima por uma foto de vocês ou um céu bonito -->
-        
-        <!-- 3. Efeito de máquina de escrever REMOVIDO do título -->
-        <h1 id="main-title" class="font-playfair font-bold text-5xl leading-snug md:text-7xl lg:text-8xl text-shadow-custom">Entre o Rio e a Bahia 💙</h1>
-        
-        <!-- Efeito de digitação (subtítulo, já existia) -->
-        <p id="subtitle" class="font-inter text-xl md:text-3xl mt-4 mb-12 text-shadow-custom min-h-[60px] md:min-h-[auto]"></p>
-        
-        <a href="#razao" class="bg-white text-pink-500 font-bold py-3 px-8 rounded-full shadow-lg text-lg transform transition-transform hover:scale-110">
-            Clique para sentir meu amor 💙
+    <header id="capa" class="hero">
+        <div class="hero-content">
+            <h1 id="main-title" class="hero-title">
+                Entre o Rio e a Bahia <button type="button" id="secret-heart" class="secret-heart" aria-label="Coração secreto do título">💙</button>
+            </h1>
+
+            <p id="subtitle" class="hero-subtitle" aria-live="polite"></p>
+
+            <a href="#razao" class="btn btn--hero">
+                Clique para sentir meu amor 💙
+            </a>
+        </div>
+
+        <a href="#razao" class="hero-scroll-cue" aria-label="Descer para começar">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
         </a>
-    </section>
+    </header>
 
-    <!-- Bloco 2: A Razão -->
-    <section id="razao" class="py-24 px-6 text-center fade-in-section">
-        <!-- O texto agora está dentro de um card estilizado -->
-        <div class="max-w-3xl mx-auto bg-white p-10 md:p-12 rounded-lg shadow-lg border-t-4 border-azul-medio">
-            <p class="font-playfair italic text-2xl md:text-4xl text-gray-700 leading-relaxed">
-                "Faz pouco dias que você foi pra Bahia, mas, parece uma eternidade e a saudade já está do tamanho do mundo. Eu precisava fazer algo especial para te mostrar o quanto eu te amo e o quanto estou pensando em você a cada segundo. Então, eu construí esse cantinho só nosso. Espero que goste."
-            </p>
-        </div>
-    </section>
-
-    <!-- Bloco 3: Contador Regressivo -->
-    <section id="contador" class="py-24 px-6 bg-azul-fundo text-center fade-in-section">
-        <h2 class="text-4xl md:text-5xl font-playfair font-bold mb-10">Contando os segundos para te abraçar de novo 💙</h2>
-        
-        <div id="countdown-container" class="flex flex-wrap justify-center gap-4 md:gap-8">
-            <div class="bg-white p-6 rounded-lg shadow-md min-w-[100px]">
-                <span id="dias" class="block text-5xl font-bold text-blue-600">00</span>
-                <span class="text-lg font-inter">Dias</span>
-            </div>
-            <div class="bg-white p-6 rounded-lg shadow-md min-w-[100px]">
-                <span id="horas" class="block text-5xl font-bold text-blue-600">00</span>
-                <span class="text-lg font-inter">Horas</span>
-            </div>
-            <div class="bg-white p-6 rounded-lg shadow-md min-w-[100px]">
-                <span id="minutos" class="block text-5xl font-bold text-blue-600">00</span>
-                <span class="text-lg font-inter">Minutos</span>
-            </div>
-            <div class="bg-white p-6 rounded-lg shadow-md min-w-[100px]">
-                <span id="segundos" class="block text-5xl font-bold text-blue-600">00</span>
-                <span class="text-lg font-inter">Segundos</span>
-            </div>
-        </div>
-        
-        <div id="mensagem-zero" class="hidden mt-10 text-4xl font-playfair font-bold text-blue-700">
-            Chegou a hora do nosso abraço 💙
-        </div>
-    </section>
-
-    <!-- Bloco 4: Playlists -->
-    <section id="playlists" class="py-24 px-6 fade-in-section">
-        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12">
-            
-            <!-- Coluna 1: Frase de Músicas -->
-            <div class="bg-white p-8 rounded-lg shadow-lg border-t-4 border-azul-medio flex flex-col items-center">
-                <h3 class="text-3xl font-playfair font-bold mb-6 text-center">Uma frase feita de músicas 💙</h3>
-                
-                <!-- IMAGEM ILUSTRATIVA -->
-                <img src="https://i.imgur.com/SbyjJ21.png" 
-                     alt="Capa da Playlist 1" 
-                     class="w-full max-w-[300px] h-auto rounded-lg shadow-md mb-8">
-                <!-- EDITE AQUI: Troque o 'src' da imagem acima pela capa real da sua playlist -->
-                
-                <a href="https://open.spotify.com/playlist/1B8toniwMKiWAQnY19IDbq" class="mt-auto inline-block bg-green-500 text-white font-bold py-3 px-6 rounded-full shadow-lg transition-transform hover:scale-105">
-                    <!-- EDITE AQUI: Troque o '#' pelo link da playlist -->
-                    Ouvir no Spotify 🎶
-                </a>
-            </div>
-            
-            <!-- Coluna 2: Som do Nosso Amor -->
-            <div class="bg-white p-8 rounded-lg shadow-lg border-t-4 border-azul-medio flex flex-col items-center">
-                <h3 class="text-3xl font-playfair font-bold mb-6 text-center">O som do nosso amor 💙</h3>
-
-                <!-- IMAGEM ILUSTRATIVA -->
-                <img src="https://i.imgur.com/cWcggdR.png" 
-                     alt="Capa da Playlist 2" 
-                     class="w-full max-w-[300px] h-auto rounded-lg shadow-md mb-8">
-                <!-- EDITE AQUI: Troque o 'src' da imagem acima pela capa real da sua playlist -->
-
-                <a href="https://open.spotify.com/playlist/50IaZeOPRoZcslrr41WRRs" class="mt-auto inline-block bg-green-500 text-white font-bold py-3 px-6 rounded-full shadow-lg transition-transform hover:scale-105">
-                    <!-- EDITE AQUI: Troque o '#' pelo link da playlist -->
-                    Ouvir no Spotify 🎶
-                </a>
-            </div>
-            
-        </div>
-    </section>
-
-    <!-- Bloco 5: Galeria -->
-    <section id="galeria" class="py-24 px-6 bg-azul-fundo fade-in-section">
-        <h2 class="text-4xl md:text-5xl font-playfair font-bold text-center mb-10">💙Nossas memórias💙</h2>
-        
-        <div class="max-w-2xl mx-auto relative shadow-xl rounded-lg overflow-hidden bg-white">
-            <!-- Container do Slider -->
-            <div id="slider" class="flex transition-transform duration-500 ease-in-out">
-                
-                <!-- Slide 1 -->
-                <div class="w-full flex-shrink-0">
-                    <img src="https://i.imgur.com/9dczyaP.jpeg" alt="Nossa memória 1" class="w-full h-auto">
-                    <!-- EDITE AQUI: Troque o 'src' da imagem acima -->
-                    <p class="text-center font-inter italic text-lg p-4">"Nosso riso é meu som favorito."</p>
+    <main id="conteudo-principal">
+        <!-- Bloco 2: A Razão -->
+        <section id="razao" class="section section--centered fade-in-section" aria-label="A razão desta página">
+            <div class="container container--narrow">
+                <div class="card reason-card">
+                    <blockquote class="reason-quote">
+                        "Faz poucos dias que você foi pra Bahia, mas parece uma eternidade e a saudade já está do tamanho do mundo. Eu precisava fazer algo especial para te mostrar o quanto eu te amo e o quanto estou pensando em você a cada segundo. Então, eu construí esse cantinho só nosso. Espero que goste."
+                    </blockquote>
                 </div>
-                
-                <!-- Slide 2 -->
-                <div class="w-full flex-shrink-0">
-                    <img src="https://i.imgur.com/gGvdubk.jpeg" alt="Nossa memória 2" class="w-full h-auto">
-                    <!-- EDITE AQUI: Troque o 'src' da imagem acima -->
-                    <p class="text-center font-inter italic text-lg p-4">"Eu desaprendi a viver sem você."</p>
-                </div>
-                
-                <!-- Slide 3 -->
-                <div class="w-full flex-shrink-0">
-                    <img src="https://i.imgur.com/xA2ksOv.jpeg" alt="Nossa memória 3" class="w-full h-auto">
-                    <!-- EDITE AQUI: Troque o 'src' da imagem acima -->
-                    <p class="text-center font-inter italic text-lg p-4">"O abraço que quero repetir."</p>
-                </div>
-                
-                <!-- Slide 4 -->
-                <div class="w-full flex-shrink-0">
-                    <img src="https://i.imgur.com/acTesZq.jpeg" alt="Nossa memória 4" class="w-full h-auto">
-                    <!-- EDITE AQUI: Troque o 'src' da imagem acima -->
-                    <p class="text-center font-inter italic text-lg p-4">"Você e eu, na nossa primeira foto no meu celular."</p>
-                </div>
-                
-                <!-- Slide 5 -->
-                <div class="w-full flex-shrink-0">
-                    <img src="https://i.imgur.com/HJ7kpKg.jpeg" alt="Nossa memória 5" class="w-full h-auto">
-                    <!-- EDITE AQUI: Troque o 'src' da imagem acima -->
-                    <p class="text-center font-inter italic text-lg p-4">"Você é a melhor parte de mim."</p>
-                </div>
-                
             </div>
-            
-            <!-- Botões de Navegação -->
-            <button id="prevBtn" class="absolute left-4 top-1/2 -translate-y-1/2 bg-white/70 p-2 rounded-full shadow-md text-2xl text-gray-700 hover:bg-white">
-                &#10094;
-            </button>
-            <button id="nextBtn" class="absolute right-4 top-1/2 -translate-y-1/2 bg-white/70 p-2 rounded-full shadow-md text-2xl text-gray-700 hover:bg-white">
-                &#10095;
-            </button>
-        </div>
-    </section>
+        </section>
 
-    <!-- Bloco 6: Mapa Simbólico -->
-    <section id="mapa" class="py-24 px-6 text-center fade-in-section">
-        <h2 class="text-4xl md:text-5xl font-playfair font-bold mb-16">Nossa Conexão</h2>
-        
-        <div class="flex justify-between items-center max-w-lg mx-auto">
-            <!-- Ponto RJ -->
-            <div class="text-center">
-                <div class="bg-blue-600 text-white rounded-full p-5 shadow-lg text-2xl w-20 h-20 flex items-center justify-center">
-                    RJ
-                </div>
-                <span class="font-bold mt-2 block">Mateus</span>
-            </div>
-            
-            <!-- Corações pulsando -->
-            <div class="flex gap-4 md:gap-8 text-3xl md:text-4xl text-blue-500">
-                <span class="pulse-heart">💙</span>
-                <span class="pulse-heart" style="animation-delay: 0.3s;">💙</span>
-                <span class="pulse-heart" style="animation-delay: 0.6s;">💙</span>
-            </div>
-            
-            <!-- Ponto BA -->
-            <div class="text-center">
-                <div class="bg-pink-500 text-white rounded-full p-5 shadow-lg text-2xl w-20 h-20 flex items-center justify-center">
-                    BA
-                </div>
-                <span class="font-bold mt-2 block">Taynara</span>
-                <!-- EDITE AQUI: Se quiser, coloque o nome dela acima -->
-            </div>
-        </div>
-        
-        <p class="font-inter text-xl md:text-2xl mt-16 max-w-md mx-auto">"Entre o Rio e a Bahia, o amor encontra o caminho."</p>
-    </section>
+        <!-- Bloco 3: Contador Regressivo / Reencontro -->
+        <section id="contador" class="section section--alt section--centered fade-in-section" aria-labelledby="countdown-heading">
+            <div class="container container--narrow">
+                <h2 id="countdown-heading" class="section-title">Contando os segundos para te abraçar de novo 💙</h2>
 
-    <!-- Bloco 7: Mensagem Interativa -->
-    <section id="mensagem" class="py-24 px-6 bg-azul-fundo text-center fade-in-section">
-        <button id="showBtn" class="bg-pink-500 text-white font-bold py-4 px-10 rounded-full shadow-lg text-xl transform transition-transform hover:scale-110">
-            Mostrar mensagem 💌
-        </button>
-        
-        <!-- 2. Efeito suave: 'hidden' removido, JS vai controlar com 'is-visible' -->
-        <div id="messageContent" class="mt-8 max-w-xl mx-auto bg-white p-10 rounded-lg shadow-md">
-            <p class="font-inter text-2xl text-gray-700">
-                "Mesmo longe, você é o meu lar. Te espero com o mesmo amor de sempre."
-            </p>
-            <button id="hideBtn" class="mt-8 bg-gray-400 text-white font-bold py-2 px-6 rounded-full hover:bg-gray-500">
-                Esconder mensagem 💙
-            </button>
-        </div>
-    </section>
+                <div id="mensagem-zero" class="countdown-zero hidden" aria-live="polite">
+                    <p class="countdown-zero-subtitle">Cada segundo desde aquele reencontro continua valendo a pena:</p>
+                </div>
 
-    <!-- Bloco 8: Carta Final -->
-    <section id="carta" class="py-24 px-6 fade-in-section">
-        <div class="max-w-3xl mx-auto bg-white p-10 md:p-16 rounded-lg shadow-xl border-t-8 border-azul-claro">
-            <h3 class="text-3xl font-playfair font-bold mb-6">De: Mim <br> Para: A mulher da minha vida 💙</h3>
-            
-            <div class="font-inter text-lg space-y-4 text-gray-700 leading-relaxed">
-                <!-- EDITE AQUI: Esta é a sua carta. Edite o texto nos parágrafos abaixo -->
-                <p>Meu amor,</p>
-                
-                <p>Se você chegou até aqui, espero que tenha gostado dessa pequena surpresa. Eu sei que não é o mesmo que estar aí com você, te abraçando e te dando carinho, mas foi a forma que encontrei de te mandar um "oi" especial.</p>
-                
-                <p>Escrever aqui é só um lembrete de tudo que eu sinto. Cada dia longe só aumenta a certeza do quanto eu te quero perto. Estou morrendo de saudades do seu sorriso, do seu cheiro e até dos seus ronquinhos 😂.</p>
-                
-                <p>Aproveite seus dias aí, mas volte logo para o meu abraço.</p>
+                <div id="countdown-container" class="countdown-grid" role="timer" aria-live="off">
+                    <div class="countdown-box">
+                        <span id="dias" class="countdown-number">00</span>
+                        <span class="countdown-label">Dias</span>
+                    </div>
+                    <div class="countdown-box">
+                        <span id="horas" class="countdown-number">00</span>
+                        <span class="countdown-label">Horas</span>
+                    </div>
+                    <div class="countdown-box">
+                        <span id="minutos" class="countdown-number">00</span>
+                        <span class="countdown-label">Minutos</span>
+                    </div>
+                    <div class="countdown-box">
+                        <span id="segundos" class="countdown-number">00</span>
+                        <span class="countdown-label">Segundos</span>
+                    </div>
+                </div>
             </div>
-            
-            <p class="font-playfair italic text-3xl text-right mt-12 text-blue-800">
-                Com amor, <br> Mateus 💙
-            </p>
-        </div>
-    </section>
+        </section>
+
+        <!-- Bloco 4: Playlists -->
+        <section id="playlists" class="section fade-in-section" aria-label="Nossas playlists">
+            <div class="container">
+                <div class="playlists-grid">
+                    <article class="card playlist-card">
+                        <h2 class="playlist-title">Uma frase feita de músicas 💙</h2>
+                        <img
+                            src="assets/img/playlist-frase.jpg"
+                            alt="Capa personalizada da playlist Uma frase feita de músicas"
+                            width="600"
+                            height="900"
+                            loading="lazy"
+                            decoding="async"
+                            class="playlist-cover"
+                        >
+                        <a
+                            href="https://open.spotify.com/playlist/1B8toniwMKiWAQnY19IDbq"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="btn btn--spotify"
+                        >
+                            Ouvir no Spotify 🎶
+                            <span class="sr-only">(abre em nova aba)</span>
+                        </a>
+                    </article>
+
+                    <article class="card playlist-card">
+                        <h2 class="playlist-title">O som do nosso amor 💙</h2>
+                        <img
+                            src="assets/img/playlist-som.jpg"
+                            alt="Capa personalizada da playlist O som do nosso amor"
+                            width="600"
+                            height="900"
+                            loading="lazy"
+                            decoding="async"
+                            class="playlist-cover"
+                        >
+                        <a
+                            href="https://open.spotify.com/playlist/50IaZeOPRoZcslrr41WRRs"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="btn btn--spotify"
+                        >
+                            Ouvir no Spotify 🎶
+                            <span class="sr-only">(abre em nova aba)</span>
+                        </a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bloco 5: Galeria -->
+        <section id="galeria" class="section section--alt fade-in-section" aria-labelledby="galeria-titulo">
+            <div class="container">
+                <h2 id="galeria-titulo" class="section-title">💙 Nossas memórias 💙</h2>
+
+                <div
+                    id="carousel"
+                    class="carousel"
+                    role="region"
+                    aria-roledescription="carrossel"
+                    aria-label="Galeria de fotos das nossas memórias"
+                    tabindex="0"
+                >
+                    <div class="carousel-viewport">
+                        <div id="slider" class="carousel-track">
+                            <figure class="carousel-slide">
+                                <div class="carousel-media">
+                                    <button type="button" class="carousel-media-btn" aria-label="Ampliar foto: Nosso riso é meu som favorito">
+                                        <img
+                                            src="assets/img/memoria-1.jpeg"
+                                            alt="Nós dois sorrindo juntos"
+                                            width="1200"
+                                            height="1600"
+                                            loading="lazy"
+                                            decoding="async"
+                                        >
+                                    </button>
+                                </div>
+                                <figcaption class="carousel-caption">"Nosso riso é meu som favorito."</figcaption>
+                            </figure>
+
+                            <figure class="carousel-slide">
+                                <div class="carousel-media">
+                                    <button type="button" class="carousel-media-btn" aria-label="Ampliar foto: Eu desaprendi a viver sem você">
+                                        <img
+                                            src="assets/img/memoria-2.jpeg"
+                                            alt="Um momento especial nosso"
+                                            width="1263"
+                                            height="1600"
+                                            loading="lazy"
+                                            decoding="async"
+                                        >
+                                    </button>
+                                </div>
+                                <figcaption class="carousel-caption">"Eu desaprendi a viver sem você."</figcaption>
+                            </figure>
+
+                            <figure class="carousel-slide">
+                                <div class="carousel-media">
+                                    <button type="button" class="carousel-media-btn" aria-label="Ampliar foto: O abraço que quero repetir">
+                                        <img
+                                            src="assets/img/memoria-3.jpeg"
+                                            alt="Nosso abraço guardado na memória"
+                                            width="1074"
+                                            height="1280"
+                                            loading="lazy"
+                                            decoding="async"
+                                        >
+                                    </button>
+                                </div>
+                                <figcaption class="carousel-caption">"O abraço que quero repetir."</figcaption>
+                            </figure>
+
+                            <figure class="carousel-slide">
+                                <div class="carousel-media">
+                                    <button type="button" class="carousel-media-btn" aria-label="Ampliar foto: Nossa primeira foto no meu celular">
+                                        <img
+                                            src="assets/img/memoria-4.jpeg"
+                                            alt="Nossa primeira foto registrada no celular"
+                                            width="960"
+                                            height="1280"
+                                            loading="lazy"
+                                            decoding="async"
+                                        >
+                                    </button>
+                                </div>
+                                <figcaption class="carousel-caption">"Você e eu, na nossa primeira foto no meu celular."</figcaption>
+                            </figure>
+
+                            <figure class="carousel-slide">
+                                <div class="carousel-media">
+                                    <button type="button" class="carousel-media-btn" aria-label="Ampliar foto: Você é a melhor parte de mim">
+                                        <img
+                                            src="assets/img/memoria-5.jpeg"
+                                            alt="Mais uma lembrança nossa com carinho"
+                                            width="960"
+                                            height="1280"
+                                            loading="lazy"
+                                            decoding="async"
+                                        >
+                                    </button>
+                                </div>
+                                <figcaption class="carousel-caption">"Você é a melhor parte de mim."</figcaption>
+                            </figure>
+                        </div>
+
+                        <button
+                            type="button"
+                            id="prevBtn"
+                            class="carousel-btn carousel-btn--prev"
+                            aria-label="Foto anterior"
+                        >
+                            &#10094;
+                        </button>
+                        <button
+                            type="button"
+                            id="nextBtn"
+                            class="carousel-btn carousel-btn--next"
+                            aria-label="Próxima foto"
+                        >
+                            &#10095;
+                        </button>
+                    </div>
+
+                    <div class="carousel-controls">
+                        <div id="carouselDots" class="carousel-dots" aria-label="Selecionar foto"></div>
+                        <span id="carouselCounter" class="carousel-counter" aria-live="polite">1 / 5</span>
+                    </div>
+
+                    <p class="carousel-hint">Toque na foto para ver inteira</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bloco 6: Mapa Simbólico -->
+        <section id="mapa" class="section section--centered fade-in-section" aria-labelledby="mapa-titulo">
+            <div class="container container--narrow">
+                <h2 id="mapa-titulo" class="section-title">Nossa Conexão</h2>
+
+                <div class="connection-diagram">
+                    <div class="connection-point">
+                        <div class="connection-badge connection-badge--rj" aria-label="Rio de Janeiro">RJ</div>
+                        <span class="connection-name">Mateus</span>
+                    </div>
+
+                    <div class="connection-route" aria-hidden="true">
+                        <div class="connection-hearts">
+                            <span class="pulse-heart">💙</span>
+                            <span class="pulse-heart">💙</span>
+                            <span class="pulse-heart">💙</span>
+                        </div>
+                    </div>
+
+                    <div class="connection-point">
+                        <div class="connection-badge connection-badge--ba" aria-label="Bahia">BA</div>
+                        <span class="connection-name">Taynara</span>
+                    </div>
+                </div>
+
+                <p class="connection-quote">"Entre o Rio e a Bahia, o amor encontra o caminho."</p>
+            </div>
+        </section>
+
+        <!-- Bloco 7: Mensagem Interativa -->
+        <section id="mensagem" class="section section--alt section--centered fade-in-section" aria-label="Mensagem especial">
+            <div class="container container--narrow">
+                <button
+                    type="button"
+                    id="showBtn"
+                    class="btn btn--primary"
+                    aria-expanded="false"
+                    aria-controls="messageContent"
+                >
+                    Mostrar mensagem 💌
+                </button>
+
+                <div id="messageContent" class="message-collapse" aria-hidden="true">
+                    <div class="message-collapse-inner">
+                        <div class="message-card">
+                            <p class="message-text">
+                                "Mesmo longe, você é o meu lar. Te espero com o mesmo amor de sempre."
+                            </p>
+                            <button type="button" id="hideBtn" class="btn btn--secondary">
+                                Esconder mensagem 💙
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bloco 8: Carta Final -->
+        <section id="carta" class="section fade-in-section" aria-labelledby="carta-titulo">
+            <div class="container container--narrow">
+                <article class="letter-card">
+                    <h2 id="carta-titulo" class="letter-heading">
+                        De: Mim <br> Para: A mulher da minha vida 💙
+                    </h2>
+
+                    <div class="letter-body">
+                        <p>Meu amor,</p>
+
+                        <p>Se você chegou até aqui, espero que tenha gostado dessa pequena surpresa. Eu sei que não é o mesmo que estar aí com você, te abraçando e te dando carinho, mas foi a forma que encontrei de te mandar um "oi" especial.</p>
+
+                        <p>Escrever aqui é só um lembrete de tudo que eu sinto. Cada dia longe só aumenta a certeza do quanto eu te quero perto. Estou morrendo de saudades do seu sorriso, do seu cheiro e até dos seus ronquinhos 😂.</p>
+
+                        <p>Aproveite seus dias aí, mas volte logo para o meu abraço.</p>
+                    </div>
+
+                    <p class="letter-signature">
+                        Com amor, <br> Mateus 💙
+                    </p>
+                </article>
+            </div>
+        </section>
+    </main>
 
     <!-- Bloco 9: Rodapé -->
-    <footer class="py-10 bg-azul-fundo text-center text-gray-600 font-inter text-md fade-in-section">
+    <footer class="site-footer fade-in-section">
         <p>Feito com amor, entre o Rio e a Bahia 🌊 <br> — por alguém que te ama infinitamente. 💙💙💙💙</p>
     </footer>
 
-    
-    <!-- 1. Citação flutuante fixa -->
-    <div class="floating-quote fixed bottom-4 right-4 bg-white/80 backdrop-blur-sm text-gray-800 text-sm px-4 py-2 rounded-full shadow-md font-inter italic z-50">
-         Se clicar 3 vezes no 💙 do título, aparece um “modo secreto”
+    <!-- Voltar ao topo -->
+    <button type="button" id="backToTopBtn" class="back-to-top" aria-label="Voltar ao topo">
+        &#8593;
+    </button>
+
+    <!-- Dica flutuante dispensável -->
+    <aside id="floatingQuote" class="floating-quote" aria-label="Dica secreta">
+        <a href="#capa" class="floating-quote-link">
+            Se clicar 3 vezes no 💙 do título, aparece um "modo secreto"
+        </a>
+        <button type="button" id="closeQuoteBtn" class="floating-quote-close" aria-label="Fechar dica">&times;</button>
+    </aside>
+
+    <!-- Lightbox da galeria -->
+    <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Foto ampliada">
+        <button type="button" id="lightboxClose" class="lightbox-close" aria-label="Fechar foto ampliada">&times;</button>
+        <figure class="lightbox-figure">
+            <img id="lightboxImg" class="lightbox-img" alt="">
+            <figcaption id="lightboxCaption" class="lightbox-caption"></figcaption>
+        </figure>
     </div>
 
-    <!-- 5. Easter Egg (Mensagem Secreta) -->
-    <div id="easter-egg" class="easter-egg hidden fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-pink-500 text-white font-bold text-lg md:text-2xl p-8 rounded-lg shadow-2xl z-[100] text-center" style="opacity: 0;">
-        Você desbloqueou o modo <br> <b>amor eterno</b> 💙
+    <!-- Easter Egg (Mensagem Secreta) -->
+    <div id="easter-egg" class="easter-egg-backdrop hidden" role="status" aria-live="polite">
+        <div class="easter-egg-dialog">
+            <button type="button" id="closeEasterEgg" class="easter-egg-close" aria-label="Fechar mensagem secreta">&times;</button>
+            <p class="easter-egg-text">Você desbloqueou o modo <br> <strong>amor eterno</strong> 💙</p>
+        </div>
     </div>
-            <!-- ... Bloco 9 e 1 (Citação) ... -->
-    
-    <!-- JavaScript para as interações -->
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-
-            // --- Lógica do Efeito de Digitação (SUBTÍTULO - já existia) ---
-            const subtitle = document.getElementById('subtitle');
-            if (subtitle) {
-                const textToType = "Não é nada ainda do que sinto por você!";
-                let i = 0;
-                function typeWriter() {
-                    if (i < textToType.length) {
-                        subtitle.innerHTML += textToType.charAt(i);
-                        i++;
-                        setTimeout(typeWriter, 90); // Velocidade da digitação
-                    } else {
-                        // Adiciona o cursor piscando no final
-                        subtitle.classList.add('blinking-cursor');
-                    }
-                }
-                typeWriter(); // Inicia o efeito
-            }
-            
-            // --- 3. Lógica do Efeito de Digitação (TÍTULO PRINCIPAL) REMOVIDA ---
-
-
-            // --- 5. Lógica do Easter Egg ---
-            const titleClickTarget = document.getElementById('main-title');
-            const easterEggEl = document.getElementById('easter-egg');
-            let titleClickCount = 0;
-
-            if (titleClickTarget && easterEggEl) {
-                titleClickTarget.addEventListener('click', () => {
-                    titleClickCount++;
-                    
-                    // Reseta se demorar muito entre os cliques
-                    setTimeout(() => { titleClickCount = 0; }, 1500); 
-
-                    if (titleClickCount === 3) {
-                        easterEggEl.classList.remove('hidden');
-                        // Força o navegador a aplicar o 'hidden' antes de mudar a opacidade
-                        setTimeout(() => { easterEggEl.style.opacity = 1; }, 10); 
-                        
-                        // Reseta a contagem e esconde a mensagem após 4s
-                        titleClickCount = 0;
-                        setTimeout(() => {
-                            easterEggEl.style.opacity = 0;
-                            // Esconde o elemento do DOM após a transição
-                            setTimeout(() => easterEggEl.classList.add('hidden'), 500); 
-                        }, 4000);
-                    }
-                });
-            }
-
-
-            // --- 6. Lógica do Contador Regressivo (Bloco 3) com Animação ---
-            const targetDate = new Date("2025-11-15T16:00:00").getTime();
-            // EDITE AQUI: Se quiser alterar a data final, mude a string "YYYY-MM-DDTHH:MM:SS" acima
-            
-            // Helper para aplicar a animação de "jump"
-            function updateNumber(elementId, value) {
-                const el = document.getElementById(elementId);
-                if (el && el.innerText !== value) {
-                    el.innerText = value;
-                    el.classList.add('jump');
-                    // Remove a classe após a animação para poder pular de novo
-                    setTimeout(() => el.classList.remove('jump'), 300);
-                }
-            }
-
-            const countdownFunction = setInterval(() => {
-                const now = new Date().getTime();
-                const distance = targetDate - now;
-
-                if (distance < 0) {
-                    clearInterval(countdownFunction);
-                    document.getElementById('countdown-container').classList.add('hidden');
-                    document.getElementById('mensagem-zero').classList.remove('hidden');
-                    return;
-                }
-
-                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-                // Formata para ter sempre dois dígitos
-                const format = (num) => String(num).padStart(2, '0');
-
-                // Usa o helper para atualizar os números com animação
-                updateNumber('dias', format(days));
-                updateNumber('horas', format(hours));
-                updateNumber('minutos', format(minutes));
-                updateNumber('segundos', format(seconds));
-                
-            }, 1000);
-
-
-            // --- Bloco 5: Lógica da Galeria (Carrossel) ---
-            const slider = document.getElementById('slider');
-            const slides = document.querySelectorAll('#slider > div');
-            const prevBtn = document.getElementById('prevBtn');
-            const nextBtn = document.getElementById('nextBtn');
-            
-            let currentIndex = 0;
-            const totalSlides = slides.length;
-
-            function updateSlider() {
-                slider.style.transform = `translateX(-${currentIndex * 100}%)`;
-            }
-
-            nextBtn.addEventListener('click', () => {
-                currentIndex = (currentIndex + 1) % totalSlides;
-                updateSlider();
-            });
-
-            prevBtn.addEventListener('click', () => {
-                currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
-                updateSlider();
-            });
-
-            // --- 2. Lógica da Mensagem Interativa (Bloco 7) com Fade ---
-            const showBtn = document.getElementById('showBtn');
-            const hideBtn = document.getElementById('hideBtn');
-            const messageContent = document.getElementById('messageContent');
-
-            if (showBtn && messageContent) {
-                showBtn.addEventListener('click', () => {
-                    messageContent.classList.add('is-visible');
-                    showBtn.classList.add('hidden');
-                });
-            }
-
-            if (hideBtn && messageContent) {
-                hideBtn.addEventListener('click', () => {
-                    messageContent.classList.remove('is-visible');
-                    showBtn.classList.remove('hidden');
-                });
-            }
-
-            // --- 8. Lógica do Fade-in ao Rolar (IntersectionObserver) ---
-            const sections = document.querySelectorAll('.fade-in-section');
-            const observerOptions = {
-                root: null, // viewport
-                rootMargin: '0px',
-                threshold: 0.1 // 10% visível
-            };
-            
-            const observer = new IntersectionObserver((entries, observer) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('is-visible');
-                        observer.unobserve(entry.target); // Anima apenas uma vez
-                    }
-                });
-            }, observerOptions);
-            
-            sections.forEach(section => {
-                observer.observe(section);
-            });
-
-        });
-    </script>
-
 </body>
 </html>

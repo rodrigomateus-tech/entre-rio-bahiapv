@@ -33,8 +33,8 @@
             const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
 
             if (progressBar && maxScroll > 0) {
-                const progress = Math.min(100, Math.max(0, (scrollTop / maxScroll) * 100));
-                progressBar.style.width = `${progress}%`;
+                const progress = Math.min(1, Math.max(0, scrollTop / maxScroll));
+                progressBar.style.transform = `scaleX(${progress})`;
             }
 
             if (backToTopBtn) {
@@ -128,8 +128,8 @@
             }
         }
 
-        // Aguarda a entrada suave da capa antes de começar a digitar
-        setTimeout(typeNextChar, 420);
+        // Aguarda a entrada curta da capa antes de começar a digitar
+        setTimeout(typeNextChar, 180);
     }
 
     /* --- 3. Easter Egg (3 cliques no 💙 do título + chuva suave de corações) --- */
@@ -503,8 +503,9 @@
         goToSlide(0);
     }
 
-    /* --- 7. Bilhete Interativo (envelope que abre suavemente) --- */
+    /* --- 7. Bilhete Interativo (envelope que abre e fecha suavemente) --- */
     function initEnvelopeNote() {
+        const envelopeCollapse = document.getElementById('envelopeCollapse');
         const showBtn = document.getElementById('showBtn');
         const hideBtn = document.getElementById('hideBtn');
         const messageContent = document.getElementById('messageContent');
@@ -513,7 +514,11 @@
         hideBtn.tabIndex = -1;
 
         showBtn.addEventListener('click', () => {
-            showBtn.classList.add('hidden');
+            if (envelopeCollapse) {
+                envelopeCollapse.classList.add('is-collapsed');
+                envelopeCollapse.setAttribute('aria-hidden', 'true');
+            }
+            showBtn.tabIndex = -1;
             showBtn.setAttribute('aria-expanded', 'true');
             messageContent.classList.add('is-visible');
             messageContent.setAttribute('aria-hidden', 'false');
@@ -526,10 +531,12 @@
             messageContent.setAttribute('aria-hidden', 'true');
             hideBtn.tabIndex = -1;
             showBtn.setAttribute('aria-expanded', 'false');
-            setTimeout(() => {
-                showBtn.classList.remove('hidden');
-                showBtn.focus({ preventScroll: true });
-            }, 260);
+            if (envelopeCollapse) {
+                envelopeCollapse.classList.remove('is-collapsed');
+                envelopeCollapse.setAttribute('aria-hidden', 'false');
+            }
+            showBtn.tabIndex = 0;
+            showBtn.focus({ preventScroll: true });
         });
     }
 

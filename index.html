@@ -106,7 +106,7 @@
                 <h2 id="countdown-heading" class="section-title">Contando os segundos para te abraçar de novo</h2>
 
                 <div id="mensagem-zero" class="countdown-zero hidden" aria-live="polite">
-                    <p class="countdown-zero-subtitle">Chegou a hora do nosso abraço 💙 &mdash; e cada segundo desde esse reencontro continua valendo a pena:</p>
+                    <p class="countdown-zero-subtitle">Chegou a hora do nosso abraço 💙. Cada segundo desde esse reencontro continua valendo a pena:</p>
                 </div>
 
                 <div id="countdown-container" class="countdown-grid" role="timer" aria-live="off">
@@ -432,18 +432,22 @@
                 <h2 id="bilhete-titulo" class="section-title">Guardei uma mensagem pra você</h2>
 
                 <div class="envelope-stage">
-                    <button
-                        type="button"
-                        id="showBtn"
-                        class="envelope-trigger"
-                        aria-expanded="false"
-                        aria-controls="messageContent"
-                    >
-                        <span class="envelope-flap" aria-hidden="true"></span>
-                        <span class="envelope-seal" aria-hidden="true">💙</span>
-                        <span class="envelope-label">Abrir bilhete</span>
-                        <span class="envelope-sublabel">Toque para ler</span>
-                    </button>
+                    <div id="envelopeCollapse" class="envelope-collapse">
+                        <div class="envelope-collapse-inner">
+                            <button
+                                type="button"
+                                id="showBtn"
+                                class="envelope-trigger"
+                                aria-expanded="false"
+                                aria-controls="messageContent"
+                            >
+                                <span class="envelope-flap" aria-hidden="true"></span>
+                                <span class="envelope-seal" aria-hidden="true">💙</span>
+                                <span class="envelope-label">Abrir bilhete</span>
+                                <span class="envelope-sublabel">Toque para ler</span>
+                            </button>
+                        </div>
+                    </div>
 
                     <div id="messageContent" class="message-collapse" aria-hidden="true">
                         <div class="message-collapse-inner">
@@ -509,7 +513,7 @@
     <!-- Bloco 9: Rodapé -->
     <footer class="site-footer reveal">
         <div class="container container--narrow">
-            <p class="footer-main">Feito com amor, entre o Rio e a Bahia 🌊<br>&mdash; por alguém que te ama infinitamente. 💙</p>
+            <p class="footer-main">Feito com amor, entre o Rio e a Bahia 🌊<br>por alguém que te ama infinitamente. 💙</p>
             <p class="footer-ps">
                 <a href="#capa" class="footer-ps-link">P.S.: se clicar 3 vezes no 💙 do título lá em cima, tem um segredo escondido.</a>
             </p>

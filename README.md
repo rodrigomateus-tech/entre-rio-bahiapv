@@ -1,6 +1,6 @@
 # Entre o Rio e a Bahia 💙
 
-Página estática de estética editorial e artesanal criada para celebrar uma história entre o Rio de Janeiro e a Bahia — com capa em tela cheia, navegação discreta, contador regressivo/reencontro, playlists do Spotify com prévia sob demanda, álbum de memórias com miniaturas e lightbox, mapa curvo RJ ↔ BA, bilhete em envelope interativo, carta em papelaria e segredo escondido no título.
+Página estática de estética editorial e artesanal criada para celebrar uma história entre o Rio de Janeiro e a Bahia, com capa em tela cheia, navegação discreta, contador regressivo/reencontro, playlists do Spotify com prévia sob demanda, álbum de memórias com miniaturas e lightbox, mapa curvo RJ ↔ BA, bilhete em envelope interativo, carta em papelaria e segredo escondido no título.
 
 ## Estrutura do Projeto
 

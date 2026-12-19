@@ -8,25 +8,27 @@
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     document.addEventListener('DOMContentLoaded', () => {
-        initReadingProgressAndBackToTop();
+        initNavigationAndProgress();
         initTypewriter();
-        initFloatingQuote();
         initEasterEgg();
         initCountdown();
-        initCarouselAndLightbox();
-        initInteractiveMessage();
+        initPlaylistPreviews();
+        initAlbumAndLightbox();
+        initEnvelopeNote();
         initScrollReveal();
     });
 
-    /* --- 1. Progresso de leitura e botão voltar ao topo --- */
-    function initReadingProgressAndBackToTop() {
+    /* --- 1. Navegação editorial, barra de progresso e voltar ao topo --- */
+    function initNavigationAndProgress() {
         const progressBar = document.getElementById('readingProgressBar');
         const backToTopBtn = document.getElementById('backToTopBtn');
-        if (!progressBar && !backToTopBtn) return;
+        const siteNav = document.getElementById('siteNav');
+        const hero = document.getElementById('capa');
+        const navLinks = Array.from(document.querySelectorAll('.site-nav-links a'));
 
         let ticking = false;
 
-        function updateOnScroll() {
+        function updateScrollUI() {
             const scrollTop = window.scrollY || document.documentElement.scrollTop;
             const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
 
@@ -36,7 +38,7 @@
             }
 
             if (backToTopBtn) {
-                backToTopBtn.classList.toggle('is-visible', scrollTop > 480);
+                backToTopBtn.classList.toggle('is-visible', scrollTop > 520);
             }
 
             ticking = false;
@@ -46,7 +48,7 @@
             'scroll',
             () => {
                 if (!ticking) {
-                    requestAnimationFrame(updateOnScroll);
+                    requestAnimationFrame(updateScrollUI);
                     ticking = true;
                 }
             },
@@ -59,7 +61,50 @@
             });
         }
 
-        updateOnScroll();
+        // Mostra a barra de navegação suavemente após passar a capa
+        if (siteNav && hero && 'IntersectionObserver' in window) {
+            const heroObserver = new IntersectionObserver(
+                (entries) => {
+                    entries.forEach((entry) => {
+                        siteNav.classList.toggle('is-visible', !entry.isIntersecting);
+                    });
+                },
+                { threshold: 0.15 }
+            );
+            heroObserver.observe(hero);
+        }
+
+        // Destaca a seção ativa na navegação
+        if (navLinks.length > 0 && 'IntersectionObserver' in window) {
+            const linkById = new Map();
+            const trackedSections = [];
+
+            navLinks.forEach((link) => {
+                const hash = link.getAttribute('href');
+                if (!hash || !hash.startsWith('#')) return;
+                const target = document.getElementById(hash.slice(1));
+                if (target) {
+                    linkById.set(target.id, link);
+                    trackedSections.push(target);
+                }
+            });
+
+            const sectionObserver = new IntersectionObserver(
+                (entries) => {
+                    entries.forEach((entry) => {
+                        if (!entry.isIntersecting) return;
+                        navLinks.forEach((link) => link.classList.remove('is-active'));
+                        const activeLink = linkById.get(entry.target.id);
+                        if (activeLink) activeLink.classList.add('is-active');
+                    });
+                },
+                { rootMargin: '-35% 0px -50% 0px', threshold: 0.01 }
+            );
+
+            trackedSections.forEach((sec) => sectionObserver.observe(sec));
+        }
+
+        updateScrollUI();
     }
 
     /* --- 2. Efeito de digitação no subtítulo --- */
@@ -77,28 +122,17 @@
             if (index < SUBTITLE_TEXT.length) {
                 subtitle.textContent += SUBTITLE_TEXT.charAt(index);
                 index++;
-                setTimeout(typeNextChar, 80);
+                setTimeout(typeNextChar, 72);
             } else {
                 subtitle.classList.add('blinking-cursor');
             }
         }
 
-        typeNextChar();
+        // Aguarda a entrada suave da capa antes de começar a digitar
+        setTimeout(typeNextChar, 420);
     }
 
-    /* --- 3. Dica flutuante dispensável --- */
-    function initFloatingQuote() {
-        const quote = document.getElementById('floatingQuote');
-        const closeBtn = document.getElementById('closeQuoteBtn');
-        if (!quote || !closeBtn) return;
-
-        closeBtn.addEventListener('click', () => {
-            quote.classList.add('is-dismissed');
-            setTimeout(() => quote.classList.add('hidden'), 300);
-        });
-    }
-
-    /* --- 4. Easter Egg (3 cliques no 💙 do título + chuva suave de corações) --- */
+    /* --- 3. Easter Egg (3 cliques no 💙 do título + chuva suave de corações) --- */
     function spawnHeartRain() {
         if (prefersReducedMotion) return;
 
@@ -112,11 +146,11 @@
             heart.className = 'floating-heart';
             heart.textContent = '💙';
             heart.style.setProperty('--heart-left', `${6 + Math.random() * 88}%`);
-            heart.style.setProperty('--heart-size', `${1.1 + Math.random() * 1.1}rem`);
-            heart.style.setProperty('--heart-duration', `${2.6 + Math.random() * 1.6}s`);
+            heart.style.setProperty('--heart-size', `${1.05 + Math.random() * 1.05}rem`);
+            heart.style.setProperty('--heart-duration', `${2.8 + Math.random() * 1.5}s`);
             heart.style.setProperty('--heart-delay', `${Math.random() * 0.85}s`);
             heart.style.setProperty('--heart-drift', `${(Math.random() - 0.5) * 90}px`);
-            heart.style.setProperty('--heart-rotate', `${(Math.random() - 0.5) * 44}deg`);
+            heart.style.setProperty('--heart-rotate', `${(Math.random() - 0.5) * 40}deg`);
             layer.appendChild(heart);
         }
 
@@ -128,7 +162,6 @@
         const titleTarget = document.getElementById('main-title');
         const backdrop = document.getElementById('easter-egg');
         const closeBtn = document.getElementById('closeEasterEgg');
-        const floatingQuote = document.getElementById('floatingQuote');
         if (!titleTarget || !backdrop) return;
 
         let clickCount = 0;
@@ -155,13 +188,7 @@
             });
 
             spawnHeartRain();
-
-            if (floatingQuote && !floatingQuote.classList.contains('hidden')) {
-                floatingQuote.classList.add('is-dismissed');
-                setTimeout(() => floatingQuote.classList.add('hidden'), 300);
-            }
-
-            autoHideTimer = setTimeout(closeEasterEgg, 4800);
+            autoHideTimer = setTimeout(closeEasterEgg, 5000);
         }
 
         titleTarget.addEventListener('click', () => {
@@ -196,7 +223,7 @@
         });
     }
 
-    /* --- 5. Contador Regressivo (ou tempo desde o reencontro) --- */
+    /* --- 4. Contador Regressivo (ou tempo desde o reencontro) --- */
     function initCountdown() {
         const targetTimestamp = new Date(TARGET_DATE).getTime();
         if (Number.isNaN(targetTimestamp)) return;
@@ -236,7 +263,7 @@
 
             if (distance <= 0) {
                 if (headingEl) {
-                    headingEl.textContent = 'Nosso abraço chegou 💙';
+                    headingEl.textContent = 'Nosso abraço chegou';
                 }
                 if (zeroEl) {
                     zeroEl.classList.remove('hidden');
@@ -251,19 +278,49 @@
             renderTime(distance);
         }
 
-        // Atualiza imediatamente para evitar flash de "00"
         tick();
         setInterval(tick, 1000);
     }
 
-    /* --- 6. Galeria / Carrossel (clique, teclado, swipe e lightbox) --- */
-    function initCarouselAndLightbox() {
+    /* --- 5. Prévia sob demanda das playlists do Spotify --- */
+    function initPlaylistPreviews() {
+        const toggleButtons = document.querySelectorAll('.playlist-preview-toggle');
+        if (toggleButtons.length === 0) return;
+
+        toggleButtons.forEach((btn) => {
+            const targetId = btn.getAttribute('aria-controls');
+            const playlistId = btn.dataset.spotifyId;
+            const container = targetId ? document.getElementById(targetId) : null;
+            const inner = container ? container.querySelector('.spotify-embed-inner') : null;
+            if (!container || !inner || !playlistId) return;
+
+            btn.addEventListener('click', () => {
+                const isOpen = container.classList.toggle('is-open');
+                container.setAttribute('aria-hidden', String(!isOpen));
+                btn.setAttribute('aria-expanded', String(isOpen));
+                btn.textContent = isOpen ? 'Fechar prévia' : 'Ouvir prévia por aqui';
+
+                if (isOpen && !inner.querySelector('iframe')) {
+                    const iframe = document.createElement('iframe');
+                    iframe.className = 'spotify-iframe';
+                    iframe.src = `https://open.spotify.com/embed/playlist/${playlistId}?utm_source=generator&theme=0`;
+                    iframe.title = 'Prévia da playlist no Spotify';
+                    iframe.loading = 'lazy';
+                    iframe.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
+                    inner.appendChild(iframe);
+                }
+            });
+        });
+    }
+
+    /* --- 6. Álbum de Memórias (miniaturas, swipe, teclado e lightbox com navegação) --- */
+    function initAlbumAndLightbox() {
         const carousel = document.getElementById('carousel');
         const track = document.getElementById('slider');
         const prevBtn = document.getElementById('prevBtn');
         const nextBtn = document.getElementById('nextBtn');
-        const dotsContainer = document.getElementById('carouselDots');
         const counterEl = document.getElementById('carouselCounter');
+        const thumbs = Array.from(document.querySelectorAll('#albumThumbs .album-thumb'));
 
         if (!carousel || !track) return;
 
@@ -271,45 +328,70 @@
         const totalSlides = slides.length;
         if (totalSlides === 0) return;
 
+        const formatPair = (idx) => `${String(idx + 1).padStart(2, '0')} / ${String(totalSlides).padStart(2, '0')}`;
         let currentIndex = 0;
-        const dots = [];
 
-        if (dotsContainer) {
-            slides.forEach((_, idx) => {
-                const dot = document.createElement('button');
-                dot.type = 'button';
-                dot.className = 'carousel-dot';
-                dot.setAttribute('aria-label', `Ir para a foto ${idx + 1} de ${totalSlides}`);
-                dot.addEventListener('click', () => goToSlide(idx));
-                dotsContainer.appendChild(dot);
-                dots.push(dot);
-            });
+        // Lightbox elements
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+        const lightboxCaption = document.getElementById('lightboxCaption');
+        const lightboxCounter = document.getElementById('lightboxCounter');
+        const lightboxClose = document.getElementById('lightboxClose');
+        const lightboxPrev = document.getElementById('lightboxPrev');
+        const lightboxNext = document.getElementById('lightboxNext');
+
+        let lastTrigger = null;
+        let lightboxCloseTimer = null;
+
+        function isLightboxOpen() {
+            return Boolean(lightbox && !lightbox.classList.contains('hidden'));
+        }
+
+        function syncLightboxContent() {
+            if (!lightboxImg || !lightboxCaption) return;
+            const activeSlide = slides[currentIndex];
+            const imgEl = activeSlide ? activeSlide.querySelector('img') : null;
+            const captionEl = activeSlide ? activeSlide.querySelector('figcaption') : null;
+            if (!imgEl) return;
+
+            lightboxImg.src = imgEl.currentSrc || imgEl.src;
+            lightboxImg.alt = imgEl.alt;
+            lightboxCaption.textContent = captionEl ? captionEl.textContent : '';
+            if (lightboxCounter) {
+                lightboxCounter.textContent = formatPair(currentIndex);
+            }
         }
 
         function goToSlide(index) {
             currentIndex = (index + totalSlides) % totalSlides;
             track.style.transform = `translateX(-${currentIndex * 100}%)`;
 
-            dots.forEach((dot, idx) => {
+            thumbs.forEach((thumb, idx) => {
                 if (idx === currentIndex) {
-                    dot.setAttribute('aria-current', 'true');
+                    thumb.setAttribute('aria-current', 'true');
                 } else {
-                    dot.removeAttribute('aria-current');
+                    thumb.removeAttribute('aria-current');
                 }
             });
 
             if (counterEl) {
-                counterEl.textContent = `${currentIndex + 1} / ${totalSlides}`;
+                counterEl.textContent = formatPair(currentIndex);
+            }
+
+            if (isLightboxOpen()) {
+                syncLightboxContent();
             }
         }
 
-        if (prevBtn) {
-            prevBtn.addEventListener('click', () => goToSlide(currentIndex - 1));
-        }
+        if (prevBtn) prevBtn.addEventListener('click', () => goToSlide(currentIndex - 1));
+        if (nextBtn) nextBtn.addEventListener('click', () => goToSlide(currentIndex + 1));
 
-        if (nextBtn) {
-            nextBtn.addEventListener('click', () => goToSlide(currentIndex + 1));
-        }
+        thumbs.forEach((thumb) => {
+            thumb.addEventListener('click', () => {
+                const targetIdx = Number(thumb.dataset.slide);
+                if (!Number.isNaN(targetIdx)) goToSlide(targetIdx);
+            });
+        });
 
         carousel.addEventListener('keydown', (event) => {
             if (event.key === 'ArrowLeft') {
@@ -321,102 +403,108 @@
             }
         });
 
-        let touchStartX = 0;
-        let touchStartY = 0;
+        // Helper de gesto swipe reutilizável para carrossel e lightbox
+        function bindSwipe(element) {
+            let startX = 0;
+            let startY = 0;
 
-        track.addEventListener(
-            'touchstart',
-            (event) => {
-                if (event.touches.length !== 1) return;
-                touchStartX = event.touches[0].clientX;
-                touchStartY = event.touches[0].clientY;
-            },
-            { passive: true }
-        );
+            element.addEventListener(
+                'touchstart',
+                (event) => {
+                    if (event.touches.length !== 1) return;
+                    startX = event.touches[0].clientX;
+                    startY = event.touches[0].clientY;
+                },
+                { passive: true }
+            );
 
-        track.addEventListener(
-            'touchend',
-            (event) => {
-                if (event.changedTouches.length !== 1) return;
-                const deltaX = event.changedTouches[0].clientX - touchStartX;
-                const deltaY = event.changedTouches[0].clientY - touchStartY;
+            element.addEventListener(
+                'touchend',
+                (event) => {
+                    if (event.changedTouches.length !== 1) return;
+                    const deltaX = event.changedTouches[0].clientX - startX;
+                    const deltaY = event.changedTouches[0].clientY - startY;
 
-                if (Math.abs(deltaX) > 40 && Math.abs(deltaX) > Math.abs(deltaY)) {
-                    goToSlide(deltaX < 0 ? currentIndex + 1 : currentIndex - 1);
+                    if (Math.abs(deltaX) > 40 && Math.abs(deltaX) > Math.abs(deltaY)) {
+                        goToSlide(deltaX < 0 ? currentIndex + 1 : currentIndex - 1);
+                    }
+                },
+                { passive: true }
+            );
+        }
+
+        bindSwipe(track);
+
+        // Lightbox
+        if (lightbox && lightboxImg && lightboxCaption) {
+            bindSwipe(lightbox);
+
+            function closeLightbox() {
+                clearTimeout(lightboxCloseTimer);
+                lightbox.classList.remove('is-open');
+                document.body.style.overflow = '';
+                lightboxCloseTimer = setTimeout(() => {
+                    lightbox.classList.add('hidden');
+                    lightboxImg.removeAttribute('src');
+                    if (lastTrigger) {
+                        lastTrigger.focus({ preventScroll: true });
+                        lastTrigger = null;
+                    }
+                }, 280);
+            }
+
+            function openLightbox(triggerBtn) {
+                clearTimeout(lightboxCloseTimer);
+                lastTrigger = triggerBtn;
+                syncLightboxContent();
+                document.body.style.overflow = 'hidden';
+
+                lightbox.classList.remove('hidden');
+                requestAnimationFrame(() => {
+                    lightbox.classList.add('is-open');
+                    if (lightboxClose) lightboxClose.focus({ preventScroll: true });
+                });
+            }
+
+            slides.forEach((slide, idx) => {
+                const triggerBtn = slide.querySelector('.carousel-media-btn');
+                if (!triggerBtn) return;
+
+                triggerBtn.addEventListener('click', () => {
+                    goToSlide(idx);
+                    openLightbox(triggerBtn);
+                });
+            });
+
+            if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+            if (lightboxPrev) lightboxPrev.addEventListener('click', () => goToSlide(currentIndex - 1));
+            if (lightboxNext) lightboxNext.addEventListener('click', () => goToSlide(currentIndex + 1));
+
+            lightbox.addEventListener('click', (event) => {
+                if (event.target === lightbox) {
+                    closeLightbox();
                 }
-            },
-            { passive: true }
-        );
+            });
+
+            document.addEventListener('keydown', (event) => {
+                if (!isLightboxOpen()) return;
+                if (event.key === 'Escape') {
+                    closeLightbox();
+                } else if (event.key === 'ArrowLeft') {
+                    event.preventDefault();
+                    goToSlide(currentIndex - 1);
+                } else if (event.key === 'ArrowRight') {
+                    event.preventDefault();
+                    goToSlide(currentIndex + 1);
+                }
+            });
+        }
 
         goToSlide(0);
-
-        // Lightbox para ver a foto inteira sem cortes
-        const lightbox = document.getElementById('lightbox');
-        const lightboxImg = document.getElementById('lightboxImg');
-        const lightboxCaption = document.getElementById('lightboxCaption');
-        const lightboxClose = document.getElementById('lightboxClose');
-        if (!lightbox || !lightboxImg || !lightboxCaption) return;
-
-        let lastTrigger = null;
-        let lightboxCloseTimer = null;
-
-        function closeLightbox() {
-            clearTimeout(lightboxCloseTimer);
-            lightbox.classList.remove('is-open');
-            lightboxCloseTimer = setTimeout(() => {
-                lightbox.classList.add('hidden');
-                lightboxImg.removeAttribute('src');
-                if (lastTrigger) {
-                    lastTrigger.focus({ preventScroll: true });
-                    lastTrigger = null;
-                }
-            }, 250);
-        }
-
-        function openLightbox(triggerBtn, imgEl, captionText) {
-            clearTimeout(lightboxCloseTimer);
-            lastTrigger = triggerBtn;
-            lightboxImg.src = imgEl.currentSrc || imgEl.src;
-            lightboxImg.alt = imgEl.alt;
-            lightboxCaption.textContent = captionText;
-
-            lightbox.classList.remove('hidden');
-            requestAnimationFrame(() => {
-                lightbox.classList.add('is-open');
-                if (lightboxClose) lightboxClose.focus({ preventScroll: true });
-            });
-        }
-
-        slides.forEach((slide) => {
-            const triggerBtn = slide.querySelector('.carousel-media-btn');
-            const imgEl = slide.querySelector('img');
-            const captionEl = slide.querySelector('figcaption');
-            if (!triggerBtn || !imgEl) return;
-
-            triggerBtn.addEventListener('click', () => {
-                openLightbox(triggerBtn, imgEl, captionEl ? captionEl.textContent : '');
-            });
-        });
-
-        if (lightboxClose) {
-            lightboxClose.addEventListener('click', closeLightbox);
-        }
-
-        lightbox.addEventListener('click', (event) => {
-            if (event.target === lightbox) {
-                closeLightbox();
-            }
-        });
-
-        document.addEventListener('keydown', (event) => {
-            if (event.key === 'Escape' && !lightbox.classList.contains('hidden')) {
-                closeLightbox();
-            }
-        });
     }
 
-    /* --- 7. Mensagem Interativa (colapso suave sem espaço fantasma) --- */
-    function initInteractiveMessage() {
+    /* --- 7. Bilhete Interativo (envelope que abre suavemente) --- */
+    function initEnvelopeNote() {
         const showBtn = document.getElementById('showBtn');
         const hideBtn = document.getElementById('hideBtn');
         const messageContent = document.getElementById('messageContent');
@@ -425,11 +513,11 @@
         hideBtn.tabIndex = -1;
 
         showBtn.addEventListener('click', () => {
+            showBtn.classList.add('hidden');
+            showBtn.setAttribute('aria-expanded', 'true');
             messageContent.classList.add('is-visible');
             messageContent.setAttribute('aria-hidden', 'false');
             hideBtn.tabIndex = 0;
-            showBtn.setAttribute('aria-expanded', 'true');
-            showBtn.classList.add('hidden');
             hideBtn.focus({ preventScroll: true });
         });
 
@@ -438,18 +526,20 @@
             messageContent.setAttribute('aria-hidden', 'true');
             hideBtn.tabIndex = -1;
             showBtn.setAttribute('aria-expanded', 'false');
-            showBtn.classList.remove('hidden');
-            showBtn.focus({ preventScroll: true });
+            setTimeout(() => {
+                showBtn.classList.remove('hidden');
+                showBtn.focus({ preventScroll: true });
+            }, 260);
         });
     }
 
-    /* --- 8. Fade-in suave ao rolar a página --- */
+    /* --- 8. Revelação suave ao rolar a página --- */
     function initScrollReveal() {
-        const sections = document.querySelectorAll('.fade-in-section');
-        if (sections.length === 0) return;
+        const elements = document.querySelectorAll('.reveal');
+        if (elements.length === 0) return;
 
         if (prefersReducedMotion || !('IntersectionObserver' in window)) {
-            sections.forEach((section) => section.classList.add('is-visible'));
+            elements.forEach((el) => el.classList.add('is-visible'));
             return;
         }
 
@@ -462,9 +552,9 @@
                     }
                 });
             },
-            { root: null, rootMargin: '0px', threshold: 0.1 }
+            { root: null, rootMargin: '0px 0px -40px 0px', threshold: 0.1 }
         );
 
-        sections.forEach((section) => observer.observe(section));
+        elements.forEach((el) => observer.observe(el));
     }
 })();

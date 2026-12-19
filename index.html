@@ -26,10 +26,10 @@
     <!-- Pré-carregamento da imagem da capa -->
     <link rel="preload" as="image" href="assets/img/capa.jpeg" fetchpriority="high">
 
-    <!-- Google Fonts (somente pesos utilizados) -->
+    <!-- Google Fonts: Playfair Display (editorial serif) + Inter (clean sans) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
 
     <!-- Estilos locais -->
     <link rel="stylesheet" href="css/styles.css">
@@ -44,46 +44,69 @@
 
     <a href="#conteudo-principal" class="skip-link">Pular para o conteúdo</a>
 
+    <!-- Navegação editorial discreta (aparece suavemente após a capa) -->
+    <nav id="siteNav" class="site-nav" aria-label="Navegação das seções">
+        <div class="site-nav-inner">
+            <a href="#capa" class="site-nav-brand">Entre o Rio e a Bahia</a>
+            <ul class="site-nav-links">
+                <li><a href="#contador">Tempo</a></li>
+                <li><a href="#playlists">Músicas</a></li>
+                <li><a href="#galeria">Memórias</a></li>
+                <li><a href="#carta">Carta</a></li>
+            </ul>
+        </div>
+    </nav>
+
     <!-- Bloco 1: Capa -->
     <header id="capa" class="hero">
         <div class="hero-content">
-            <h1 id="main-title" class="hero-title">
+            <p class="hero-kicker hero-stagger">Rio de Janeiro <span aria-hidden="true">&middot;</span> Bahia</p>
+
+            <h1 id="main-title" class="hero-title hero-stagger">
                 Entre o Rio e a Bahia <button type="button" id="secret-heart" class="secret-heart" aria-label="Coração secreto do título">💙</button>
             </h1>
 
-            <p id="subtitle" class="hero-subtitle" aria-live="polite"></p>
+            <p id="subtitle" class="hero-subtitle hero-stagger" aria-live="polite"></p>
 
-            <a href="#razao" class="btn btn--hero">
+            <a href="#razao" class="btn btn--hero hero-stagger">
                 Clique para sentir meu amor 💙
             </a>
         </div>
 
-        <a href="#razao" class="hero-scroll-cue" aria-label="Descer para começar">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polyline points="6 9 12 15 18 9"></polyline>
-            </svg>
+        <a href="#razao" class="hero-scroll-cue" aria-label="Descer para começar a leitura">
+            <span class="hero-scroll-line" aria-hidden="true"></span>
+            <span class="hero-scroll-label">Role devagar</span>
         </a>
     </header>
 
     <main id="conteudo-principal">
         <!-- Bloco 2: A Razão -->
-        <section id="razao" class="section section--centered fade-in-section" aria-label="A razão desta página">
+        <section id="razao" class="section section--warm section--centered reveal" aria-labelledby="razao-label">
             <div class="container container--narrow">
-                <div class="card reason-card">
+                <p id="razao-label" class="section-eyebrow">01 &middot; A Razão</p>
+
+                <div class="editorial-frame reason-card">
+                    <span class="ornament-mark" aria-hidden="true">&ldquo;</span>
                     <blockquote class="reason-quote">
-                        "Faz poucos dias que você foi pra Bahia, mas parece uma eternidade e a saudade já está do tamanho do mundo. Eu precisava fazer algo especial para te mostrar o quanto eu te amo e o quanto estou pensando em você a cada segundo. Então, eu construí esse cantinho só nosso. Espero que goste."
+                        Faz poucos dias que você foi pra Bahia, mas parece uma eternidade e a saudade já está do tamanho do mundo. Eu precisava fazer algo especial para te mostrar o quanto eu te amo e o quanto estou pensando em você a cada segundo. Então, eu construí esse cantinho só nosso. Espero que goste.
                     </blockquote>
+                    <div class="editorial-divider" aria-hidden="true">
+                        <span></span>
+                        <span class="editorial-divider-dot"></span>
+                        <span></span>
+                    </div>
                 </div>
             </div>
         </section>
 
         <!-- Bloco 3: Contador Regressivo / Reencontro -->
-        <section id="contador" class="section section--alt section--centered fade-in-section" aria-labelledby="countdown-heading">
+        <section id="contador" class="section section--mist section--centered reveal" aria-labelledby="countdown-heading">
             <div class="container container--narrow">
-                <h2 id="countdown-heading" class="section-title">Contando os segundos para te abraçar de novo 💙</h2>
+                <p class="section-eyebrow">02 &middot; O Tempo</p>
+                <h2 id="countdown-heading" class="section-title">Contando os segundos para te abraçar de novo</h2>
 
                 <div id="mensagem-zero" class="countdown-zero hidden" aria-live="polite">
-                    <p class="countdown-zero-subtitle">Cada segundo desde aquele reencontro continua valendo a pena:</p>
+                    <p class="countdown-zero-subtitle">Chegou a hora do nosso abraço 💙 &mdash; e cada segundo desde esse reencontro continua valendo a pena:</p>
                 </div>
 
                 <div id="countdown-container" class="countdown-grid" role="timer" aria-live="off">
@@ -108,231 +131,331 @@
         </section>
 
         <!-- Bloco 4: Playlists -->
-        <section id="playlists" class="section fade-in-section" aria-label="Nossas playlists">
-            <div class="container">
+        <section id="playlists" class="section section--warm reveal" aria-labelledby="playlists-titulo">
+            <div class="container container--medium">
+                <div class="section-header">
+                    <p class="section-eyebrow">03 &middot; Trilha Sonora</p>
+                    <h2 id="playlists-titulo" class="section-title">As músicas que guardam a gente</h2>
+                </div>
+
                 <div class="playlists-grid">
-                    <article class="card playlist-card">
-                        <h2 class="playlist-title">Uma frase feita de músicas 💙</h2>
-                        <img
-                            src="assets/img/playlist-frase.jpg"
-                            alt="Capa personalizada da playlist Uma frase feita de músicas"
-                            width="600"
-                            height="900"
-                            loading="lazy"
-                            decoding="async"
-                            class="playlist-cover"
-                        >
-                        <a
-                            href="https://open.spotify.com/playlist/1B8toniwMKiWAQnY19IDbq"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="btn btn--spotify"
-                        >
-                            Ouvir no Spotify 🎶
-                            <span class="sr-only">(abre em nova aba)</span>
-                        </a>
+                    <article class="playlist-card">
+                        <div class="playlist-cover-wrap">
+                            <img
+                                src="assets/img/playlist-frase.jpg"
+                                alt="Capa personalizada da playlist Uma frase feita de músicas"
+                                width="600"
+                                height="900"
+                                loading="lazy"
+                                decoding="async"
+                                class="playlist-cover"
+                            >
+                        </div>
+
+                        <div class="playlist-body">
+                            <p class="playlist-tag">Playlist 01</p>
+                            <h3 class="playlist-title">Uma frase feita de músicas</h3>
+
+                            <div class="playlist-actions">
+                                <a
+                                    href="https://open.spotify.com/playlist/1B8toniwMKiWAQnY19IDbq"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="btn btn--spotify"
+                                >
+                                    <svg class="spotify-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                        <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm4.58 14.42a.75.75 0 0 1-1.03.25c-2.82-1.72-6.37-2.11-10.55-1.16a.75.75 0 1 1-.33-1.46c4.57-1.04 8.49-.6 11.66 1.34a.75.75 0 0 1 .25 1.03Zm1.47-3.27a.94.94 0 0 1-1.29.31c-3.23-1.99-8.15-2.56-11.97-1.4a.94.94 0 1 1-.55-1.8c4.36-1.32 9.78-.68 13.5 1.6a.94.94 0 0 1 .31 1.29Zm.13-3.41c-3.87-2.3-10.26-2.51-13.96-1.39a1.12 1.12 0 1 1-.65-2.15c4.25-1.29 11.31-1.04 15.77 1.61a1.12 1.12 0 1 1-1.16 1.93Z"/>
+                                    </svg>
+                                    Ouvir no Spotify
+                                    <span class="sr-only">(abre em nova aba)</span>
+                                </a>
+
+                                <button
+                                    type="button"
+                                    class="btn-text playlist-preview-toggle"
+                                    data-spotify-id="1B8toniwMKiWAQnY19IDbq"
+                                    aria-expanded="false"
+                                    aria-controls="player-1"
+                                >
+                                    Ouvir prévia por aqui
+                                </button>
+                            </div>
+
+                            <div id="player-1" class="spotify-embed-collapse" aria-hidden="true">
+                                <div class="spotify-embed-inner"></div>
+                            </div>
+                        </div>
                     </article>
 
-                    <article class="card playlist-card">
-                        <h2 class="playlist-title">O som do nosso amor 💙</h2>
-                        <img
-                            src="assets/img/playlist-som.jpg"
-                            alt="Capa personalizada da playlist O som do nosso amor"
-                            width="600"
-                            height="900"
-                            loading="lazy"
-                            decoding="async"
-                            class="playlist-cover"
-                        >
-                        <a
-                            href="https://open.spotify.com/playlist/50IaZeOPRoZcslrr41WRRs"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="btn btn--spotify"
-                        >
-                            Ouvir no Spotify 🎶
-                            <span class="sr-only">(abre em nova aba)</span>
-                        </a>
+                    <article class="playlist-card">
+                        <div class="playlist-cover-wrap">
+                            <img
+                                src="assets/img/playlist-som.jpg"
+                                alt="Capa personalizada da playlist O som do nosso amor"
+                                width="600"
+                                height="900"
+                                loading="lazy"
+                                decoding="async"
+                                class="playlist-cover"
+                            >
+                        </div>
+
+                        <div class="playlist-body">
+                            <p class="playlist-tag">Playlist 02</p>
+                            <h3 class="playlist-title">O som do nosso amor</h3>
+
+                            <div class="playlist-actions">
+                                <a
+                                    href="https://open.spotify.com/playlist/50IaZeOPRoZcslrr41WRRs"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="btn btn--spotify"
+                                >
+                                    <svg class="spotify-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                        <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm4.58 14.42a.75.75 0 0 1-1.03.25c-2.82-1.72-6.37-2.11-10.55-1.16a.75.75 0 1 1-.33-1.46c4.57-1.04 8.49-.6 11.66 1.34a.75.75 0 0 1 .25 1.03Zm1.47-3.27a.94.94 0 0 1-1.29.31c-3.23-1.99-8.15-2.56-11.97-1.4a.94.94 0 1 1-.55-1.8c4.36-1.32 9.78-.68 13.5 1.6a.94.94 0 0 1 .31 1.29Zm.13-3.41c-3.87-2.3-10.26-2.51-13.96-1.39a1.12 1.12 0 1 1-.65-2.15c4.25-1.29 11.31-1.04 15.77 1.61a1.12 1.12 0 1 1-1.16 1.93Z"/>
+                                    </svg>
+                                    Ouvir no Spotify
+                                    <span class="sr-only">(abre em nova aba)</span>
+                                </a>
+
+                                <button
+                                    type="button"
+                                    class="btn-text playlist-preview-toggle"
+                                    data-spotify-id="50IaZeOPRoZcslrr41WRRs"
+                                    aria-expanded="false"
+                                    aria-controls="player-2"
+                                >
+                                    Ouvir prévia por aqui
+                                </button>
+                            </div>
+
+                            <div id="player-2" class="spotify-embed-collapse" aria-hidden="true">
+                                <div class="spotify-embed-inner"></div>
+                            </div>
+                        </div>
                     </article>
                 </div>
             </div>
         </section>
 
-        <!-- Bloco 5: Galeria -->
-        <section id="galeria" class="section section--alt fade-in-section" aria-labelledby="galeria-titulo">
-            <div class="container">
-                <h2 id="galeria-titulo" class="section-title">💙 Nossas memórias 💙</h2>
+        <!-- Bloco 5: Galeria (Álbum com miniaturas e Lightbox) -->
+        <section id="galeria" class="section section--mist reveal" aria-labelledby="galeria-titulo">
+            <div class="container container--narrow">
+                <div class="section-header">
+                    <p class="section-eyebrow">04 &middot; Álbum</p>
+                    <h2 id="galeria-titulo" class="section-title">Nossas memórias</h2>
+                </div>
 
                 <div
                     id="carousel"
-                    class="carousel"
+                    class="album"
                     role="region"
                     aria-roledescription="carrossel"
-                    aria-label="Galeria de fotos das nossas memórias"
+                    aria-label="Álbum de fotos das nossas memórias"
                     tabindex="0"
                 >
-                    <div class="carousel-viewport">
-                        <div id="slider" class="carousel-track">
-                            <figure class="carousel-slide">
-                                <div class="carousel-media">
-                                    <button type="button" class="carousel-media-btn" aria-label="Ampliar foto: Nosso riso é meu som favorito">
-                                        <img
-                                            src="assets/img/memoria-1.jpeg"
-                                            alt="Nós dois sorrindo juntos"
-                                            width="1200"
-                                            height="1600"
-                                            loading="lazy"
-                                            decoding="async"
-                                        >
-                                    </button>
-                                </div>
-                                <figcaption class="carousel-caption">"Nosso riso é meu som favorito."</figcaption>
-                            </figure>
+                    <div class="album-stage">
+                        <div class="carousel-viewport">
+                            <div id="slider" class="carousel-track">
+                                <figure class="carousel-slide">
+                                    <div class="carousel-media">
+                                        <button type="button" class="carousel-media-btn" aria-label="Ampliar foto: Nosso riso é meu som favorito">
+                                            <img
+                                                src="assets/img/memoria-1.jpeg"
+                                                alt="Nós dois sorrindo juntos"
+                                                width="1200"
+                                                height="1600"
+                                                loading="lazy"
+                                                decoding="async"
+                                            >
+                                        </button>
+                                    </div>
+                                    <figcaption class="carousel-caption">&ldquo;Nosso riso é meu som favorito.&rdquo;</figcaption>
+                                </figure>
 
-                            <figure class="carousel-slide">
-                                <div class="carousel-media">
-                                    <button type="button" class="carousel-media-btn" aria-label="Ampliar foto: Eu desaprendi a viver sem você">
-                                        <img
-                                            src="assets/img/memoria-2.jpeg"
-                                            alt="Um momento especial nosso"
-                                            width="1263"
-                                            height="1600"
-                                            loading="lazy"
-                                            decoding="async"
-                                        >
-                                    </button>
-                                </div>
-                                <figcaption class="carousel-caption">"Eu desaprendi a viver sem você."</figcaption>
-                            </figure>
+                                <figure class="carousel-slide">
+                                    <div class="carousel-media">
+                                        <button type="button" class="carousel-media-btn" aria-label="Ampliar foto: Eu desaprendi a viver sem você">
+                                            <img
+                                                src="assets/img/memoria-2.jpeg"
+                                                alt="Um momento especial nosso"
+                                                width="1263"
+                                                height="1600"
+                                                loading="lazy"
+                                                decoding="async"
+                                            >
+                                        </button>
+                                    </div>
+                                    <figcaption class="carousel-caption">&ldquo;Eu desaprendi a viver sem você.&rdquo;</figcaption>
+                                </figure>
 
-                            <figure class="carousel-slide">
-                                <div class="carousel-media">
-                                    <button type="button" class="carousel-media-btn" aria-label="Ampliar foto: O abraço que quero repetir">
-                                        <img
-                                            src="assets/img/memoria-3.jpeg"
-                                            alt="Nosso abraço guardado na memória"
-                                            width="1074"
-                                            height="1280"
-                                            loading="lazy"
-                                            decoding="async"
-                                        >
-                                    </button>
-                                </div>
-                                <figcaption class="carousel-caption">"O abraço que quero repetir."</figcaption>
-                            </figure>
+                                <figure class="carousel-slide">
+                                    <div class="carousel-media">
+                                        <button type="button" class="carousel-media-btn" aria-label="Ampliar foto: O abraço que quero repetir">
+                                            <img
+                                                src="assets/img/memoria-3.jpeg"
+                                                alt="Nosso abraço guardado na memória"
+                                                width="1074"
+                                                height="1280"
+                                                loading="lazy"
+                                                decoding="async"
+                                            >
+                                        </button>
+                                    </div>
+                                    <figcaption class="carousel-caption">&ldquo;O abraço que quero repetir.&rdquo;</figcaption>
+                                </figure>
 
-                            <figure class="carousel-slide">
-                                <div class="carousel-media">
-                                    <button type="button" class="carousel-media-btn" aria-label="Ampliar foto: Nossa primeira foto no meu celular">
-                                        <img
-                                            src="assets/img/memoria-4.jpeg"
-                                            alt="Nossa primeira foto registrada no celular"
-                                            width="960"
-                                            height="1280"
-                                            loading="lazy"
-                                            decoding="async"
-                                        >
-                                    </button>
-                                </div>
-                                <figcaption class="carousel-caption">"Você e eu, na nossa primeira foto no meu celular."</figcaption>
-                            </figure>
+                                <figure class="carousel-slide">
+                                    <div class="carousel-media">
+                                        <button type="button" class="carousel-media-btn" aria-label="Ampliar foto: Nossa primeira foto no meu celular">
+                                            <img
+                                                src="assets/img/memoria-4.jpeg"
+                                                alt="Nossa primeira foto registrada no celular"
+                                                width="960"
+                                                height="1280"
+                                                loading="lazy"
+                                                decoding="async"
+                                            >
+                                        </button>
+                                    </div>
+                                    <figcaption class="carousel-caption">&ldquo;Você e eu, na nossa primeira foto no meu celular.&rdquo;</figcaption>
+                                </figure>
 
-                            <figure class="carousel-slide">
-                                <div class="carousel-media">
-                                    <button type="button" class="carousel-media-btn" aria-label="Ampliar foto: Você é a melhor parte de mim">
-                                        <img
-                                            src="assets/img/memoria-5.jpeg"
-                                            alt="Mais uma lembrança nossa com carinho"
-                                            width="960"
-                                            height="1280"
-                                            loading="lazy"
-                                            decoding="async"
-                                        >
-                                    </button>
-                                </div>
-                                <figcaption class="carousel-caption">"Você é a melhor parte de mim."</figcaption>
-                            </figure>
+                                <figure class="carousel-slide">
+                                    <div class="carousel-media">
+                                        <button type="button" class="carousel-media-btn" aria-label="Ampliar foto: Você é a melhor parte de mim">
+                                            <img
+                                                src="assets/img/memoria-5.jpeg"
+                                                alt="Mais uma lembrança nossa com carinho"
+                                                width="960"
+                                                height="1280"
+                                                loading="lazy"
+                                                decoding="async"
+                                            >
+                                        </button>
+                                    </div>
+                                    <figcaption class="carousel-caption">&ldquo;Você é a melhor parte de mim.&rdquo;</figcaption>
+                                </figure>
+                            </div>
+
+                            <button
+                                type="button"
+                                id="prevBtn"
+                                class="carousel-btn carousel-btn--prev"
+                                aria-label="Foto anterior"
+                            >
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <polyline points="15 18 9 12 15 6"></polyline>
+                                </svg>
+                            </button>
+                            <button
+                                type="button"
+                                id="nextBtn"
+                                class="carousel-btn carousel-btn--next"
+                                aria-label="Próxima foto"
+                            >
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <polyline points="9 18 15 12 9 6"></polyline>
+                                </svg>
+                            </button>
                         </div>
 
-                        <button
-                            type="button"
-                            id="prevBtn"
-                            class="carousel-btn carousel-btn--prev"
-                            aria-label="Foto anterior"
-                        >
-                            &#10094;
-                        </button>
-                        <button
-                            type="button"
-                            id="nextBtn"
-                            class="carousel-btn carousel-btn--next"
-                            aria-label="Próxima foto"
-                        >
-                            &#10095;
-                        </button>
+                        <div class="album-meta">
+                            <span id="carouselCounter" class="carousel-counter" aria-live="polite">01 / 05</span>
+                            <span class="album-meta-hint">Toque na foto para ampliar</span>
+                        </div>
                     </div>
 
-                    <div class="carousel-controls">
-                        <div id="carouselDots" class="carousel-dots" aria-label="Selecionar foto"></div>
-                        <span id="carouselCounter" class="carousel-counter" aria-live="polite">1 / 5</span>
+                    <!-- Miniaturas perfeitamente alinhadas -->
+                    <div id="albumThumbs" class="album-thumbs" role="group" aria-label="Escolher foto da galeria">
+                        <button type="button" class="album-thumb" data-slide="0" aria-label="Ver foto 1 de 5">
+                            <img src="assets/img/memoria-1.jpeg" alt="" width="120" height="150" loading="lazy" decoding="async">
+                        </button>
+                        <button type="button" class="album-thumb" data-slide="1" aria-label="Ver foto 2 de 5">
+                            <img src="assets/img/memoria-2.jpeg" alt="" width="120" height="150" loading="lazy" decoding="async">
+                        </button>
+                        <button type="button" class="album-thumb" data-slide="2" aria-label="Ver foto 3 de 5">
+                            <img src="assets/img/memoria-3.jpeg" alt="" width="120" height="150" loading="lazy" decoding="async">
+                        </button>
+                        <button type="button" class="album-thumb" data-slide="3" aria-label="Ver foto 4 de 5">
+                            <img src="assets/img/memoria-4.jpeg" alt="" width="120" height="150" loading="lazy" decoding="async">
+                        </button>
+                        <button type="button" class="album-thumb" data-slide="4" aria-label="Ver foto 5 de 5">
+                            <img src="assets/img/memoria-5.jpeg" alt="" width="120" height="150" loading="lazy" decoding="async">
+                        </button>
                     </div>
-
-                    <p class="carousel-hint">Toque na foto para ver inteira</p>
                 </div>
             </div>
         </section>
 
-        <!-- Bloco 6: Mapa Simbólico -->
-        <section id="mapa" class="section section--centered fade-in-section" aria-labelledby="mapa-titulo">
+        <!-- Bloco 6: Mapa Simbólico (Rota RJ ↔ BA) -->
+        <section id="mapa" class="section section--warm section--centered reveal" aria-labelledby="mapa-titulo">
             <div class="container container--narrow">
+                <p class="section-eyebrow">05 &middot; Distância</p>
                 <h2 id="mapa-titulo" class="section-title">Nossa Conexão</h2>
 
-                <div class="connection-diagram">
-                    <div class="connection-point">
-                        <div class="connection-badge connection-badge--rj" aria-label="Rio de Janeiro">RJ</div>
-                        <span class="connection-name">Mateus</span>
-                    </div>
+                <div class="connection-card">
+                    <div class="connection-diagram">
+                        <div class="connection-point">
+                            <div class="connection-badge connection-badge--rj" aria-label="Rio de Janeiro">RJ</div>
+                            <span class="connection-name">Mateus</span>
+                            <span class="connection-city">Rio de Janeiro</span>
+                        </div>
 
-                    <div class="connection-route" aria-hidden="true">
-                        <div class="connection-hearts">
-                            <span class="pulse-heart">💙</span>
-                            <span class="pulse-heart">💙</span>
-                            <span class="pulse-heart">💙</span>
+                        <div class="connection-arc" aria-hidden="true">
+                            <svg class="connection-svg" viewBox="0 0 260 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path class="connection-path-bg" d="M12 72 Q130 4 248 72" stroke="currentColor" stroke-width="1.75" stroke-dasharray="5 6" stroke-linecap="round"/>
+                                <circle cx="12" cy="72" r="3.5" fill="currentColor"/>
+                                <circle cx="248" cy="72" r="3.5" fill="currentColor"/>
+                            </svg>
+                            <div class="connection-apex">
+                                <span class="pulse-heart">💙</span>
+                            </div>
+                        </div>
+
+                        <div class="connection-point">
+                            <div class="connection-badge connection-badge--ba" aria-label="Bahia">BA</div>
+                            <span class="connection-name">Taynara</span>
+                            <span class="connection-city">Bahia</span>
                         </div>
                     </div>
 
-                    <div class="connection-point">
-                        <div class="connection-badge connection-badge--ba" aria-label="Bahia">BA</div>
-                        <span class="connection-name">Taynara</span>
-                    </div>
+                    <p class="connection-quote">&ldquo;Entre o Rio e a Bahia, o amor encontra o caminho.&rdquo;</p>
                 </div>
-
-                <p class="connection-quote">"Entre o Rio e a Bahia, o amor encontra o caminho."</p>
             </div>
         </section>
 
-        <!-- Bloco 7: Mensagem Interativa -->
-        <section id="mensagem" class="section section--alt section--centered fade-in-section" aria-label="Mensagem especial">
+        <!-- Bloco 7: Bilhete Interativo (Envelope / Cartão Dobrado) -->
+        <section id="mensagem" class="section section--mist section--centered reveal" aria-labelledby="bilhete-titulo">
             <div class="container container--narrow">
-                <button
-                    type="button"
-                    id="showBtn"
-                    class="btn btn--primary"
-                    aria-expanded="false"
-                    aria-controls="messageContent"
-                >
-                    Mostrar mensagem 💌
-                </button>
+                <p class="section-eyebrow">06 &middot; Um Bilhete</p>
+                <h2 id="bilhete-titulo" class="section-title">Guardei uma mensagem pra você</h2>
 
-                <div id="messageContent" class="message-collapse" aria-hidden="true">
-                    <div class="message-collapse-inner">
-                        <div class="message-card">
-                            <p class="message-text">
-                                "Mesmo longe, você é o meu lar. Te espero com o mesmo amor de sempre."
-                            </p>
-                            <button type="button" id="hideBtn" class="btn btn--secondary">
-                                Esconder mensagem 💙
-                            </button>
+                <div class="envelope-stage">
+                    <button
+                        type="button"
+                        id="showBtn"
+                        class="envelope-trigger"
+                        aria-expanded="false"
+                        aria-controls="messageContent"
+                    >
+                        <span class="envelope-flap" aria-hidden="true"></span>
+                        <span class="envelope-seal" aria-hidden="true">💙</span>
+                        <span class="envelope-label">Abrir bilhete</span>
+                        <span class="envelope-sublabel">Toque para ler</span>
+                    </button>
+
+                    <div id="messageContent" class="message-collapse" aria-hidden="true">
+                        <div class="message-collapse-inner">
+                            <div class="note-card">
+                                <p class="note-card-kicker">Para lembrar sempre</p>
+                                <p class="note-card-text">
+                                    &ldquo;Mesmo longe, você é o meu lar. Te espero com o mesmo amor de sempre.&rdquo;
+                                </p>
+                                <button type="button" id="hideBtn" class="btn-text note-hide-btn">
+                                    Guardar bilhete
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -340,62 +463,94 @@
         </section>
 
         <!-- Bloco 8: Carta Final -->
-        <section id="carta" class="section fade-in-section" aria-labelledby="carta-titulo">
+        <section id="carta" class="section section--warm reveal" aria-labelledby="carta-titulo">
             <div class="container container--narrow">
-                <article class="letter-card">
-                    <h2 id="carta-titulo" class="letter-heading">
-                        De: Mim <br> Para: A mulher da minha vida 💙
-                    </h2>
+                <div class="section-header">
+                    <p class="section-eyebrow">07 &middot; Para Guardar</p>
+                </div>
+
+                <article class="letter-paper">
+                    <header class="letter-header">
+                        <div class="letter-meta">
+                            <div class="letter-meta-row">
+                                <span class="letter-meta-label">De</span>
+                                <span class="letter-meta-value">Mim</span>
+                            </div>
+                            <div class="letter-meta-row">
+                                <span class="letter-meta-label">Para</span>
+                                <span class="letter-meta-value">A mulher da minha vida 💙</span>
+                            </div>
+                        </div>
+                        <h2 id="carta-titulo" class="sr-only">Carta de Mateus para Taynara</h2>
+                    </header>
 
                     <div class="letter-body">
-                        <p>Meu amor,</p>
+                        <p class="letter-salutation">Meu amor,</p>
 
-                        <p>Se você chegou até aqui, espero que tenha gostado dessa pequena surpresa. Eu sei que não é o mesmo que estar aí com você, te abraçando e te dando carinho, mas foi a forma que encontrei de te mandar um "oi" especial.</p>
+                        <p class="letter-first-para">Se você chegou até aqui, espero que tenha gostado dessa pequena surpresa. Eu sei que não é o mesmo que estar aí com você, te abraçando e te dando carinho, mas foi a forma que encontrei de te mandar um &ldquo;oi&rdquo; especial.</p>
 
                         <p>Escrever aqui é só um lembrete de tudo que eu sinto. Cada dia longe só aumenta a certeza do quanto eu te quero perto. Estou morrendo de saudades do seu sorriso, do seu cheiro e até dos seus ronquinhos 😂.</p>
 
                         <p>Aproveite seus dias aí, mas volte logo para o meu abraço.</p>
                     </div>
 
-                    <p class="letter-signature">
-                        Com amor, <br> Mateus 💙
-                    </p>
+                    <footer class="letter-footer">
+                        <span class="letter-sign-line" aria-hidden="true"></span>
+                        <p class="letter-signature">
+                            Com amor,<br>
+                            <strong>Mateus 💙</strong>
+                        </p>
+                    </footer>
                 </article>
             </div>
         </section>
     </main>
 
     <!-- Bloco 9: Rodapé -->
-    <footer class="site-footer fade-in-section">
-        <p>Feito com amor, entre o Rio e a Bahia 🌊 <br> — por alguém que te ama infinitamente. 💙💙💙💙</p>
+    <footer class="site-footer reveal">
+        <div class="container container--narrow">
+            <p class="footer-main">Feito com amor, entre o Rio e a Bahia 🌊<br>&mdash; por alguém que te ama infinitamente. 💙</p>
+            <p class="footer-ps">
+                <a href="#capa" class="footer-ps-link">P.S.: se clicar 3 vezes no 💙 do título lá em cima, tem um segredo escondido.</a>
+            </p>
+        </div>
     </footer>
 
     <!-- Voltar ao topo -->
     <button type="button" id="backToTopBtn" class="back-to-top" aria-label="Voltar ao topo">
-        &#8593;
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
     </button>
 
-    <!-- Dica flutuante dispensável -->
-    <aside id="floatingQuote" class="floating-quote" aria-label="Dica secreta">
-        <a href="#capa" class="floating-quote-link">
-            Se clicar 3 vezes no 💙 do título, aparece um "modo secreto"
-        </a>
-        <button type="button" id="closeQuoteBtn" class="floating-quote-close" aria-label="Fechar dica">&times;</button>
-    </aside>
-
-    <!-- Lightbox da galeria -->
+    <!-- Lightbox da galeria (com navegação anterior/próxima) -->
     <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Foto ampliada">
         <button type="button" id="lightboxClose" class="lightbox-close" aria-label="Fechar foto ampliada">&times;</button>
+
+        <button type="button" id="lightboxPrev" class="lightbox-nav lightbox-nav--prev" aria-label="Foto anterior">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+        </button>
+
         <figure class="lightbox-figure">
             <img id="lightboxImg" class="lightbox-img" alt="">
             <figcaption id="lightboxCaption" class="lightbox-caption"></figcaption>
+            <p id="lightboxCounter" class="lightbox-counter"></p>
         </figure>
+
+        <button type="button" id="lightboxNext" class="lightbox-nav lightbox-nav--next" aria-label="Próxima foto">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+        </button>
     </div>
 
     <!-- Easter Egg (Mensagem Secreta) -->
     <div id="easter-egg" class="easter-egg-backdrop hidden" role="status" aria-live="polite">
         <div class="easter-egg-dialog">
             <button type="button" id="closeEasterEgg" class="easter-egg-close" aria-label="Fechar mensagem secreta">&times;</button>
+            <p class="easter-egg-kicker">Segredo desbloqueado</p>
             <p class="easter-egg-text">Você desbloqueou o modo <br> <strong>amor eterno</strong> 💙</p>
         </div>
     </div>

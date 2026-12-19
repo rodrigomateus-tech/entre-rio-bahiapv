@@ -1,16 +1,16 @@
 # Entre o Rio e a Bahia 💙
 
-Página estática feita com carinho para celebrar uma história entre o Rio de Janeiro e a Bahia — com capa personalizada, contador regressivo/reencontro, playlists no Spotify, galeria em estilo álbum com zoom (lightbox) e gestos, mapa simbólico RJ ↔ BA, bilhete interativo, carta e modo secreto.
+Página estática de estética editorial e artesanal criada para celebrar uma história entre o Rio de Janeiro e a Bahia — com capa em tela cheia, navegação discreta, contador regressivo/reencontro, playlists do Spotify com prévia sob demanda, álbum de memórias com miniaturas e lightbox, mapa curvo RJ ↔ BA, bilhete em envelope interativo, carta em papelaria e segredo escondido no título.
 
 ## Estrutura do Projeto
 
 ```text
 entre-rio-bahiapv/
-├── index.html          # Estrutura semântica, acessibilidade e meta tags
+├── index.html          # Estrutura semântica em capítulos, acessibilidade e meta tags
 ├── css/
-│   └── styles.css      # Estilos artesanais, responsivos e suporte a movimento reduzido
+│   └── styles.css      # Design editorial responsivo, paleta costeira e transições suaves
 ├── js/
-│   └── script.js       # Contador, carrossel/lightbox, progresso de leitura e easter egg
+│   └── script.js       # Navegação ativa, contador, prévia Spotify, álbum/lightbox e easter egg
 └── assets/
     └── img/            # Imagens hospedadas localmente e otimizadas
 ```

@@ -26,10 +26,10 @@
     <!-- Pré-carregamento da imagem da capa -->
     <link rel="preload" as="image" href="assets/img/capa.jpeg" fetchpriority="high">
 
-    <!-- Google Fonts: Playfair Display (editorial serif) + Inter (clean sans) -->
+    <!-- Google Fonts: Playfair Display (editorial), Inter (leitura) e Caveat (assinatura manuscrita) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
 
     <!-- Estilos locais -->
     <link rel="stylesheet" href="css/styles.css">
@@ -38,6 +38,10 @@
     <script src="js/script.js" defer></script>
 </head>
 <body>
+    <!-- Textura finíssima de papel editorial -->
+    <div class="paper-grain" aria-hidden="true"></div>
+
+    <!-- Barra contínua de progresso de leitura -->
     <div class="reading-progress" aria-hidden="true">
         <div id="readingProgressBar" class="reading-progress-bar"></div>
     </div>
@@ -48,6 +52,7 @@
     <nav id="siteNav" class="site-nav" aria-label="Navegação das seções">
         <div class="site-nav-inner">
             <a href="#capa" class="site-nav-brand">Entre o Rio e a Bahia</a>
+            <span id="navChapterIndicator" class="site-nav-chapter" aria-live="polite">01 &middot; A Razão</span>
             <ul class="site-nav-links">
                 <li><a href="#contador">Tempo</a></li>
                 <li><a href="#playlists">Músicas</a></li>
@@ -59,8 +64,15 @@
 
     <!-- Bloco 1: Capa -->
     <header id="capa" class="hero">
-        <div class="hero-content">
-            <p class="hero-kicker hero-stagger">Rio de Janeiro <span aria-hidden="true">&middot;</span> Bahia</p>
+        <div id="heroBg" class="hero-bg" aria-hidden="true"></div>
+
+        <div class="hero-coords hero-stagger" aria-hidden="true">
+            <span>22&deg;54&prime;S &middot; Rio de Janeiro</span>
+            <span>12&deg;58&prime;S &middot; Bahia</span>
+        </div>
+
+        <div id="heroContent" class="hero-content">
+            <p class="hero-kicker hero-stagger">Um cantinho só nosso</p>
 
             <h1 id="main-title" class="hero-title hero-stagger">
                 Entre o Rio e a Bahia <button type="button" id="secret-heart" class="secret-heart" aria-label="Coração secreto do título">💙</button>
@@ -68,27 +80,29 @@
 
             <p id="subtitle" class="hero-subtitle hero-stagger" aria-live="polite"></p>
 
-            <a href="#razao" class="btn btn--hero hero-stagger">
+            <a href="#razao" class="btn btn--hero hero-stagger" data-magnetic>
                 Clique para sentir meu amor 💙
             </a>
         </div>
 
-        <a href="#razao" class="hero-scroll-cue" aria-label="Descer para começar a leitura">
+        <a href="#razao" class="hero-scroll-cue hero-cue-enter" aria-label="Descer para começar a leitura">
             <span class="hero-scroll-line" aria-hidden="true"></span>
             <span class="hero-scroll-label">Role devagar</span>
         </a>
     </header>
 
     <main id="conteudo-principal">
-        <!-- Bloco 2: A Razão -->
-        <section id="razao" class="section section--warm section--centered reveal" aria-labelledby="razao-label">
+        <!-- Bloco 2: A Razão (Texto iluminado conforme a rolagem) -->
+        <section id="razao" class="section section--warm section--centered reveal" data-chapter="01 · A Razão" aria-labelledby="razao-label">
             <div class="container container--narrow">
                 <p id="razao-label" class="section-eyebrow">01 &middot; A Razão</p>
 
                 <div class="editorial-frame reason-card">
                     <span class="ornament-mark" aria-hidden="true">&ldquo;</span>
-                    <blockquote class="reason-quote">
-                        Faz poucos dias que você foi pra Bahia, mas parece uma eternidade e a saudade já está do tamanho do mundo. Eu precisava fazer algo especial para te mostrar o quanto eu te amo e o quanto estou pensando em você a cada segundo. Então, eu construí esse cantinho só nosso. Espero que goste.
+                    <blockquote id="reasonQuote" class="reason-quote">
+                        <span class="scrub-phrase">Faz poucos dias que você foi pra Bahia, mas parece uma eternidade e a saudade já está do tamanho do mundo.</span>
+                        <span class="scrub-phrase">Eu precisava fazer algo especial para te mostrar o quanto eu te amo e o quanto estou pensando em você a cada segundo.</span>
+                        <span class="scrub-phrase">Então, eu construí esse cantinho só nosso. Espero que goste.</span>
                     </blockquote>
                     <div class="editorial-divider" aria-hidden="true">
                         <span></span>
@@ -100,7 +114,7 @@
         </section>
 
         <!-- Bloco 3: Contadores (Namoro desde 15/09/2025 e Reencontro) -->
-        <section id="contador" class="section section--mist section--centered reveal" aria-labelledby="tempo-titulo">
+        <section id="contador" class="section section--mist section--centered reveal" data-chapter="02 · O Tempo" aria-labelledby="tempo-titulo">
             <div class="container container--medium">
                 <div class="section-header">
                     <p class="section-eyebrow">02 &middot; O Tempo</p>
@@ -113,7 +127,7 @@
                         <h3 id="namoro-heading" class="time-panel-title">Nosso namoro 💙</h3>
                         <p class="time-panel-desc">Contagem contínua desde o dia em que a nossa história começou:</p>
 
-                        <div id="namoro-counter" class="countdown-grid countdown-grid--pair" role="timer" aria-live="off">
+                        <div id="namoro-counter" class="countdown-grid countdown-grid--hairline" role="timer" aria-live="off">
                             <div class="countdown-box">
                                 <span id="namoro-dias" class="countdown-number">00</span>
                                 <span class="countdown-label">Dias</span>
@@ -143,7 +157,7 @@
                             <p class="time-panel-desc">Chegou a hora do nosso abraço 💙. Tempo decorrido desde esse reencontro:</p>
                         </div>
 
-                        <div id="countdown-container" class="countdown-grid countdown-grid--pair" role="timer" aria-live="off">
+                        <div id="countdown-container" class="countdown-grid countdown-grid--hairline" role="timer" aria-live="off">
                             <div class="countdown-box">
                                 <span id="dias" class="countdown-number">00</span>
                                 <span class="countdown-label">Dias</span>
@@ -167,7 +181,7 @@
         </section>
 
         <!-- Bloco 4: Playlists -->
-        <section id="playlists" class="section section--warm reveal" aria-labelledby="playlists-titulo">
+        <section id="playlists" class="section section--warm reveal" data-chapter="03 · Trilha Sonora" aria-labelledby="playlists-titulo">
             <div class="container container--medium">
                 <div class="section-header">
                     <p class="section-eyebrow">03 &middot; Trilha Sonora</p>
@@ -175,7 +189,7 @@
                 </div>
 
                 <div class="playlists-grid">
-                    <article class="playlist-card">
+                    <article class="playlist-card" data-tilt>
                         <div class="playlist-cover-wrap">
                             <img
                                 src="assets/img/playlist-frase.jpg"
@@ -189,7 +203,7 @@
                         </div>
 
                         <div class="playlist-body">
-                            <p class="playlist-tag">Playlist 01</p>
+                            <p class="playlist-tag">Lado A &middot; Playlist 01</p>
                             <h3 class="playlist-title">Uma frase feita de músicas</h3>
 
                             <div class="playlist-actions">
@@ -223,7 +237,7 @@
                         </div>
                     </article>
 
-                    <article class="playlist-card">
+                    <article class="playlist-card" data-tilt>
                         <div class="playlist-cover-wrap">
                             <img
                                 src="assets/img/playlist-som.jpg"
@@ -237,7 +251,7 @@
                         </div>
 
                         <div class="playlist-body">
-                            <p class="playlist-tag">Playlist 02</p>
+                            <p class="playlist-tag">Lado B &middot; Playlist 02</p>
                             <h3 class="playlist-title">O som do nosso amor</h3>
 
                             <div class="playlist-actions">
@@ -274,9 +288,9 @@
             </div>
         </section>
 
-        <!-- Bloco 5: Galeria (Álbum com miniaturas e Lightbox) -->
-        <section id="galeria" class="section section--mist reveal" aria-labelledby="galeria-titulo">
-            <div class="container container--narrow">
+        <!-- Bloco 5: Galeria (Spread editorial com Polaroid empilhada + painel lateral) -->
+        <section id="galeria" class="section section--mist reveal" data-chapter="04 · Memórias" aria-labelledby="galeria-titulo">
+            <div class="container container--wide">
                 <div class="section-header">
                     <p class="section-eyebrow">04 &middot; Álbum</p>
                     <h2 id="galeria-titulo" class="section-title">Nossas memórias</h2>
@@ -284,100 +298,122 @@
 
                 <div
                     id="carousel"
-                    class="album"
+                    class="album-spread"
                     role="region"
                     aria-roledescription="carrossel"
                     aria-label="Álbum de fotos das nossas memórias"
                     tabindex="0"
                 >
-                    <div class="album-stage">
-                        <div class="carousel-viewport">
-                            <div id="slider" class="carousel-track">
-                                <figure class="carousel-slide">
-                                    <div class="carousel-media">
-                                        <button type="button" class="carousel-media-btn" aria-label="Ampliar foto: Nosso riso é meu som favorito">
-                                            <img
-                                                src="assets/img/memoria-1.jpeg"
-                                                alt="Nós dois sorrindo juntos"
-                                                width="1200"
-                                                height="1600"
-                                                loading="lazy"
-                                                decoding="async"
-                                            >
-                                        </button>
-                                    </div>
-                                    <figcaption class="carousel-caption">&ldquo;Nosso riso é meu som favorito.&rdquo;</figcaption>
-                                </figure>
+                    <div class="album-stage-wrap">
+                        <div class="album-stage">
+                            <div class="carousel-viewport">
+                                <div id="slider" class="carousel-track">
+                                    <figure class="carousel-slide is-active">
+                                        <div class="carousel-media">
+                                            <button type="button" class="carousel-media-btn" aria-label="Ampliar foto: Nosso riso é meu som favorito">
+                                                <img
+                                                    src="assets/img/memoria-1.jpeg"
+                                                    alt="Nós dois sorrindo juntos"
+                                                    width="1200"
+                                                    height="1600"
+                                                    loading="lazy"
+                                                    decoding="async"
+                                                >
+                                            </button>
+                                        </div>
+                                        <figcaption class="carousel-caption">&ldquo;Nosso riso é meu som favorito.&rdquo;</figcaption>
+                                    </figure>
 
-                                <figure class="carousel-slide">
-                                    <div class="carousel-media">
-                                        <button type="button" class="carousel-media-btn" aria-label="Ampliar foto: Eu desaprendi a viver sem você">
-                                            <img
-                                                src="assets/img/memoria-2.jpeg"
-                                                alt="Um momento especial nosso"
-                                                width="1263"
-                                                height="1600"
-                                                loading="lazy"
-                                                decoding="async"
-                                            >
-                                        </button>
-                                    </div>
-                                    <figcaption class="carousel-caption">&ldquo;Eu desaprendi a viver sem você.&rdquo;</figcaption>
-                                </figure>
+                                    <figure class="carousel-slide">
+                                        <div class="carousel-media">
+                                            <button type="button" class="carousel-media-btn" aria-label="Ampliar foto: Eu desaprendi a viver sem você">
+                                                <img
+                                                    src="assets/img/memoria-2.jpeg"
+                                                    alt="Um momento especial nosso"
+                                                    width="1263"
+                                                    height="1600"
+                                                    loading="lazy"
+                                                    decoding="async"
+                                                >
+                                            </button>
+                                        </div>
+                                        <figcaption class="carousel-caption">&ldquo;Eu desaprendi a viver sem você.&rdquo;</figcaption>
+                                    </figure>
 
-                                <figure class="carousel-slide">
-                                    <div class="carousel-media">
-                                        <button type="button" class="carousel-media-btn" aria-label="Ampliar foto: O abraço que quero repetir">
-                                            <img
-                                                src="assets/img/memoria-3.jpeg"
-                                                alt="Nosso abraço guardado na memória"
-                                                width="1074"
-                                                height="1280"
-                                                loading="lazy"
-                                                decoding="async"
-                                            >
-                                        </button>
-                                    </div>
-                                    <figcaption class="carousel-caption">&ldquo;O abraço que quero repetir.&rdquo;</figcaption>
-                                </figure>
+                                    <figure class="carousel-slide">
+                                        <div class="carousel-media">
+                                            <button type="button" class="carousel-media-btn" aria-label="Ampliar foto: O abraço que quero repetir">
+                                                <img
+                                                    src="assets/img/memoria-3.jpeg"
+                                                    alt="Nosso abraço guardado na memória"
+                                                    width="1074"
+                                                    height="1280"
+                                                    loading="lazy"
+                                                    decoding="async"
+                                                >
+                                            </button>
+                                        </div>
+                                        <figcaption class="carousel-caption">&ldquo;O abraço que quero repetir.&rdquo;</figcaption>
+                                    </figure>
 
-                                <figure class="carousel-slide">
-                                    <div class="carousel-media">
-                                        <button type="button" class="carousel-media-btn" aria-label="Ampliar foto: Nossa primeira foto no meu celular">
-                                            <img
-                                                src="assets/img/memoria-4.jpeg"
-                                                alt="Nossa primeira foto registrada no celular"
-                                                width="960"
-                                                height="1280"
-                                                loading="lazy"
-                                                decoding="async"
-                                            >
-                                        </button>
-                                    </div>
-                                    <figcaption class="carousel-caption">&ldquo;Você e eu, na nossa primeira foto no meu celular.&rdquo;</figcaption>
-                                </figure>
+                                    <figure class="carousel-slide">
+                                        <div class="carousel-media">
+                                            <button type="button" class="carousel-media-btn" aria-label="Ampliar foto: Nossa primeira foto no meu celular">
+                                                <img
+                                                    src="assets/img/memoria-4.jpeg"
+                                                    alt="Nossa primeira foto registrada no celular"
+                                                    width="960"
+                                                    height="1280"
+                                                    loading="lazy"
+                                                    decoding="async"
+                                                >
+                                            </button>
+                                        </div>
+                                        <figcaption class="carousel-caption">&ldquo;Você e eu, na nossa primeira foto no meu celular.&rdquo;</figcaption>
+                                    </figure>
 
-                                <figure class="carousel-slide">
-                                    <div class="carousel-media">
-                                        <button type="button" class="carousel-media-btn" aria-label="Ampliar foto: Você é a melhor parte de mim">
-                                            <img
-                                                src="assets/img/memoria-5.jpeg"
-                                                alt="Mais uma lembrança nossa com carinho"
-                                                width="960"
-                                                height="1280"
-                                                loading="lazy"
-                                                decoding="async"
-                                            >
-                                        </button>
-                                    </div>
-                                    <figcaption class="carousel-caption">&ldquo;Você é a melhor parte de mim.&rdquo;</figcaption>
-                                </figure>
+                                    <figure class="carousel-slide">
+                                        <div class="carousel-media">
+                                            <button type="button" class="carousel-media-btn" aria-label="Ampliar foto: Você é a melhor parte de mim">
+                                                <img
+                                                    src="assets/img/memoria-5.jpeg"
+                                                    alt="Mais uma lembrança nossa com carinho"
+                                                    width="960"
+                                                    height="1280"
+                                                    loading="lazy"
+                                                    decoding="async"
+                                                >
+                                            </button>
+                                        </div>
+                                        <figcaption class="carousel-caption">&ldquo;Você é a melhor parte de mim.&rdquo;</figcaption>
+                                    </figure>
+                                </div>
                             </div>
 
+                            <div class="polaroid-foot">
+                                <span class="polaroid-hand">Mateus &amp; Taynara</span>
+                                <span class="polaroid-tip">Arraste ou toque para ampliar</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="album-aside">
+                        <div class="album-aside-top">
+                            <span id="albumBigNumber" class="album-big-number" aria-hidden="true">01</span>
+                            <div class="album-progress-track" aria-hidden="true">
+                                <div id="albumProgressFill" class="album-progress-fill"></div>
+                            </div>
+                            <span id="carouselCounter" class="carousel-counter" aria-live="polite">01 / 05</span>
+                        </div>
+
+                        <p id="albumSideCaption" class="album-side-caption">&ldquo;Nosso riso é meu som favorito.&rdquo;</p>
+
+                        <div class="album-nav-row">
                             <button
                                 type="button"
                                 id="prevBtn"
-                                class="carousel-btn carousel-btn--prev"
+                                class="carousel-btn"
+                                data-magnetic
                                 aria-label="Foto anterior"
                             >
                                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -387,62 +423,70 @@
                             <button
                                 type="button"
                                 id="nextBtn"
-                                class="carousel-btn carousel-btn--next"
+                                class="carousel-btn"
+                                data-magnetic
                                 aria-label="Próxima foto"
                             >
                                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <polyline points="9 18 15 12 9 6"></polyline>
                                 </svg>
                             </button>
+                            <span class="album-nav-hint">Use as setas ou arraste a foto</span>
                         </div>
 
-                        <div class="album-meta">
-                            <span id="carouselCounter" class="carousel-counter" aria-live="polite">01 / 05</span>
-                            <span class="album-meta-hint">Toque na foto para ampliar</span>
+                        <!-- Miniaturas perfeitamente alinhadas -->
+                        <div id="albumThumbs" class="album-thumbs" role="group" aria-label="Escolher foto da galeria">
+                            <button type="button" class="album-thumb" data-slide="0" aria-label="Ver foto 1 de 5">
+                                <img src="assets/img/memoria-1.jpeg" alt="" width="120" height="150" loading="lazy" decoding="async">
+                            </button>
+                            <button type="button" class="album-thumb" data-slide="1" aria-label="Ver foto 2 de 5">
+                                <img src="assets/img/memoria-2.jpeg" alt="" width="120" height="150" loading="lazy" decoding="async">
+                            </button>
+                            <button type="button" class="album-thumb" data-slide="2" aria-label="Ver foto 3 de 5">
+                                <img src="assets/img/memoria-3.jpeg" alt="" width="120" height="150" loading="lazy" decoding="async">
+                            </button>
+                            <button type="button" class="album-thumb" data-slide="3" aria-label="Ver foto 4 de 5">
+                                <img src="assets/img/memoria-4.jpeg" alt="" width="120" height="150" loading="lazy" decoding="async">
+                            </button>
+                            <button type="button" class="album-thumb" data-slide="4" aria-label="Ver foto 5 de 5">
+                                <img src="assets/img/memoria-5.jpeg" alt="" width="120" height="150" loading="lazy" decoding="async">
+                            </button>
                         </div>
-                    </div>
-
-                    <!-- Miniaturas perfeitamente alinhadas -->
-                    <div id="albumThumbs" class="album-thumbs" role="group" aria-label="Escolher foto da galeria">
-                        <button type="button" class="album-thumb" data-slide="0" aria-label="Ver foto 1 de 5">
-                            <img src="assets/img/memoria-1.jpeg" alt="" width="120" height="150" loading="lazy" decoding="async">
-                        </button>
-                        <button type="button" class="album-thumb" data-slide="1" aria-label="Ver foto 2 de 5">
-                            <img src="assets/img/memoria-2.jpeg" alt="" width="120" height="150" loading="lazy" decoding="async">
-                        </button>
-                        <button type="button" class="album-thumb" data-slide="2" aria-label="Ver foto 3 de 5">
-                            <img src="assets/img/memoria-3.jpeg" alt="" width="120" height="150" loading="lazy" decoding="async">
-                        </button>
-                        <button type="button" class="album-thumb" data-slide="3" aria-label="Ver foto 4 de 5">
-                            <img src="assets/img/memoria-4.jpeg" alt="" width="120" height="150" loading="lazy" decoding="async">
-                        </button>
-                        <button type="button" class="album-thumb" data-slide="4" aria-label="Ver foto 5 de 5">
-                            <img src="assets/img/memoria-5.jpeg" alt="" width="120" height="150" loading="lazy" decoding="async">
-                        </button>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Bloco 6: Mapa Simbólico (Rota RJ ↔ BA) -->
-        <section id="mapa" class="section section--warm section--centered reveal" aria-labelledby="mapa-titulo">
+        <!-- Bloco 6: Mapa Simbólico (Faixa noturna oceânica RJ ↔ BA) -->
+        <section id="mapa" class="section section--midnight section--centered reveal" data-chapter="05 · Conexão" aria-labelledby="mapa-titulo">
             <div class="container container--narrow">
-                <p class="section-eyebrow">05 &middot; Distância</p>
-                <h2 id="mapa-titulo" class="section-title">Nossa Conexão</h2>
+                <p class="section-eyebrow section-eyebrow--light">05 &middot; Distância</p>
+                <h2 id="mapa-titulo" class="section-title section-title--light">Nossa Conexão</h2>
 
-                <div class="connection-card">
+                <div class="connection-card connection-card--night">
                     <div class="connection-diagram">
                         <div class="connection-point">
                             <div class="connection-badge connection-badge--rj" aria-label="Rio de Janeiro">RJ</div>
                             <span class="connection-name">Mateus</span>
-                            <span class="connection-city">Rio de Janeiro</span>
+                            <span class="connection-city">22&deg;54&prime;S &middot; Rio</span>
                         </div>
 
                         <div class="connection-arc" aria-hidden="true">
                             <svg class="connection-svg" viewBox="0 0 260 96" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path class="connection-path-bg" d="M12 72 Q130 4 248 72" stroke="currentColor" stroke-width="1.75" stroke-dasharray="5 6" stroke-linecap="round"/>
-                                <circle cx="12" cy="72" r="3.5" fill="currentColor"/>
-                                <circle cx="248" cy="72" r="3.5" fill="currentColor"/>
+                                <defs>
+                                    <linearGradient id="routeGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" stop-color="#7bc4f2"/>
+                                        <stop offset="50%" stop-color="#ffffff"/>
+                                        <stop offset="100%" stop-color="#ef9db2"/>
+                                    </linearGradient>
+                                </defs>
+                                <path class="connection-path-bg" d="M12 72 Q130 4 248 72" stroke="rgba(255,255,255,0.28)" stroke-width="1.5" stroke-dasharray="5 6" stroke-linecap="round"/>
+                                <path class="connection-path-flow" d="M12 72 Q130 4 248 72" stroke="url(#routeGlow)" stroke-width="2.2" stroke-linecap="round"/>
+                                <circle class="connection-spark" r="3.4" fill="#ffffff">
+                                    <animateMotion dur="4.2s" repeatCount="indefinite" path="M12 72 Q130 4 248 72"/>
+                                </circle>
+                                <circle cx="12" cy="72" r="4" fill="#7bc4f2"/>
+                                <circle cx="248" cy="72" r="4" fill="#ef9db2"/>
                             </svg>
                             <div class="connection-apex">
                                 <span class="pulse-heart">💙</span>
@@ -452,7 +496,7 @@
                         <div class="connection-point">
                             <div class="connection-badge connection-badge--ba" aria-label="Bahia">BA</div>
                             <span class="connection-name">Taynara</span>
-                            <span class="connection-city">Bahia</span>
+                            <span class="connection-city">12&deg;58&prime;S &middot; Bahia</span>
                         </div>
                     </div>
 
@@ -461,8 +505,8 @@
             </div>
         </section>
 
-        <!-- Bloco 7: Bilhete Interativo (Envelope / Cartão Dobrado) -->
-        <section id="mensagem" class="section section--mist section--centered reveal" aria-labelledby="bilhete-titulo">
+        <!-- Bloco 7: Bilhete Interativo (Envelope tátil 3D) -->
+        <section id="mensagem" class="section section--mist section--centered reveal" data-chapter="06 · Um Bilhete" aria-labelledby="bilhete-titulo">
             <div class="container container--narrow">
                 <p class="section-eyebrow">06 &middot; Um Bilhete</p>
                 <h2 id="bilhete-titulo" class="section-title">Guardei uma mensagem pra você</h2>
@@ -480,7 +524,7 @@
                                 <span class="envelope-flap" aria-hidden="true"></span>
                                 <span class="envelope-seal" aria-hidden="true">💙</span>
                                 <span class="envelope-label">Abrir bilhete</span>
-                                <span class="envelope-sublabel">Toque para ler</span>
+                                <span class="envelope-sublabel">Toque no selo para ler</span>
                             </button>
                         </div>
                     </div>
@@ -502,8 +546,8 @@
             </div>
         </section>
 
-        <!-- Bloco 8: Carta Final -->
-        <section id="carta" class="section section--warm reveal" aria-labelledby="carta-titulo">
+        <!-- Bloco 8: Carta Final (Papelaria editorial + leitura progressiva) -->
+        <section id="carta" class="section section--warm reveal" data-chapter="07 · A Carta" aria-labelledby="carta-titulo">
             <div class="container container--narrow">
                 <div class="section-header">
                     <p class="section-eyebrow">07 &middot; Para Guardar</p>
@@ -521,6 +565,7 @@
                                 <span class="letter-meta-value">A mulher da minha vida 💙</span>
                             </div>
                         </div>
+                        <span class="letter-stamp" aria-hidden="true">RJ &harr; BA</span>
                         <h2 id="carta-titulo" class="sr-only">Carta de Mateus para Taynara</h2>
                     </header>
 
@@ -535,10 +580,12 @@
                     </div>
 
                     <footer class="letter-footer">
-                        <span class="letter-sign-line" aria-hidden="true"></span>
+                        <svg class="letter-flourish" viewBox="0 0 180 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <path d="M4 13 C48 2, 128 16, 176 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                        </svg>
                         <p class="letter-signature">
-                            Com amor,<br>
-                            <strong>Mateus 💙</strong>
+                            <span class="letter-signature-pre">Com amor,</span>
+                            <strong class="letter-signature-hand">Mateus 💙</strong>
                         </p>
                     </footer>
                 </article>
@@ -557,7 +604,7 @@
     </footer>
 
     <!-- Voltar ao topo -->
-    <button type="button" id="backToTopBtn" class="back-to-top" aria-label="Voltar ao topo">
+    <button type="button" id="backToTopBtn" class="back-to-top" data-magnetic aria-label="Voltar ao topo">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="18 15 12 9 6 15"></polyline>
         </svg>

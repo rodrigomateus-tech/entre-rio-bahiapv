@@ -1,29 +1,51 @@
 # Entre o Rio e a Bahia 💙
 
-Página estática de estética editorial e artesanal criada para celebrar uma história entre o Rio de Janeiro e a Bahia, com capa em tela cheia, navegação discreta, contador regressivo/reencontro, playlists do Spotify com prévia sob demanda, álbum de memórias com miniaturas e lightbox, mapa curvo RJ ↔ BA, bilhete em envelope interativo, carta em papelaria e segredo escondido no título.
+Página editorial em React, TypeScript e Vite criada para celebrar a história de Mateus e Taynara entre o Rio de Janeiro e a Bahia.
+
+Conta com capa emoldurada com assinatura, barra de progresso de leitura, 7 capítulos navegáveis, contador com alternância entre tempo juntos (desde 15/09/2025) e reencontro (15/11/2025), playlists do Spotify com prévia sob demanda, álbum de memórias com miniaturas/gesto/lightbox, diagrama curvo RJ e BA, bilhete em envelope interativo, carta em papelaria e mensagem secreta escondida no coração do título.
 
 ## Estrutura do Projeto
 
 ```text
 entre-rio-bahiapv/
-├── index.html          # Estrutura semântica em capítulos, acessibilidade e meta tags
-├── css/
-│   └── styles.css      # Design editorial responsivo, paleta costeira e transições suaves
-├── js/
-│   └── script.js       # Navegação ativa, contador, prévia Spotify, álbum/lightbox e easter egg
-└── assets/
-    └── img/            # Imagens hospedadas localmente e otimizadas
+├── index.html                  # HTML raiz, meta tags Open Graph e Google Fonts
+├── public/
+│   ├── favicon.svg
+│   ├── robots.txt
+│   └── assets/img/             # Fotos locais da capa, memórias e playlists
+├── src/
+│   ├── App.tsx                 # Composição editorial completa e interações
+│   ├── main.tsx                # Ponto de entrada React
+│   ├── data/story.ts           # Fotos, legendas, playlists e capítulos
+│   ├── lib/relationship.ts     # Datas (início do namoro e reencontro) e utilitários
+│   ├── styles/editorial.css    # Paleta costeira, tipografia, layout e animações
+│   └── test/                   # Testes unitários e de interface (Vitest)
+├── vite.config.ts              # Configuração Vite enxuta (base relativa para deploy)
+└── vitest.config.ts            # Configuração de testes
 ```
+
+## Como rodar localmente
+
+```bash
+npm install
+npm run dev
+```
+
+Outros comandos úteis:
+
+- `npm run build`: verifica tipos TypeScript e gera o bundle final em `dist/`.
+- `npm run preview`: pré-visualiza localmente o build de produção.
+- `npm test`: executa os testes automatizados com Vitest.
 
 ## Como personalizar
 
-- **Data do contador**: altere `TARGET_DATE` no topo de `js/script.js` no formato `YYYY-MM-DDTHH:MM:SS-03:00`.
-  - Se a data estiver no futuro, o contador funciona em modo regressivo.
-  - Se a data já tiver passado, exibe a celebração do reencontro e o tempo decorrido desde então.
-- **Fotos**: substitua os arquivos em `assets/img/` mantendo os nomes (ou atualize os caminhos em `index.html` e `css/styles.css`).
-- **Textos, carta e playlists**: edite diretamente nas seções correspondentes do `index.html`.
+- **Datas de tempo juntos e reencontro**: edite `RELATIONSHIP_START` e `REUNION_DATE` em `src/lib/relationship.ts` no formato `YYYY-MM-DDTHH:MM:SS-03:00`.
+  - Se `REUNION_DATE` estiver no futuro, o modo de reencontro funciona como contagem regressiva.
+  - Se já tiver passado, exibe a celebração do reencontro realizado.
+  - Se for `null`, exibe o aviso de próximo abraço sem data definida.
+- **Fotos, legendas e playlists**: edite `src/data/story.ts` e substitua os arquivos em `public/assets/img/`.
+- **Textos e carta**: edite diretamente em `src/App.tsx`.
 
-## Como abrir ou publicar
+## Publicação no GitHub Pages
 
-- **Localmente**: abra `index.html` no navegador ou utilize um servidor local (como a extensão Live Server).
-- **GitHub Pages**: em *Settings → Pages*, selecione a branch `main` e a pasta raiz (`/ (root)`).
+O repositório já inclui o workflow `.github/workflows/deploy.yml` para publicar o build (`dist/`) automaticamente a cada push na `main`. No GitHub, basta selecionar **Settings → Pages → Source: GitHub Actions**.
